@@ -13,10 +13,11 @@ Last Tested: November 15, 2026
 
 import importlib.util
 import re
+import warnings
 from functools import lru_cache
 from typing import Optional
 
-from bs4 import BeautifulSoup, Comment
+from bs4 import BeautifulSoup, Comment, XMLParsedAsHTMLWarning
 
 from lexos.exceptions import LexosException
 
@@ -74,6 +75,33 @@ def _filter_elements_by_attribute(
     return [el for el in elements if el.has_attr(attribute_name)]
 
 
+def _select_elements(
+    soup: BeautifulSoup,
+    selector: Optional[str],
+    attribute: Optional[str | list[str]] = None,
+    attribute_value: Optional[str] = None,
+    attribute_filter: Optional[str] = None,
+    matcher_type: str = "exact",
+) -> list:
+    """Find matching elements in a parsed document and apply attribute filters."""
+    if not selector:
+        elements = soup.find_all()  # Select all elements
+    else:
+        elements = (
+            soup.select(selector)
+            if selector.startswith(".") or selector.startswith("#")
+            else soup.find_all(selector)
+        )
+
+    if attribute_filter:
+        return _filter_elements_by_attribute(
+            elements, attribute_filter, attribute_value, matcher_type
+        )
+    return _filter_elements_by_attribute(
+        elements, attribute, attribute_value, matcher_type
+    )
+
+
 def _match_elements(
     selector: Optional[str],
     text: str,
@@ -97,32 +125,33 @@ def _match_elements(
     Returns:
         A BeautifulSoup object and a list of matching elements.
     """
-    # Validate mode
     if mode not in ["html", "xml"]:
         raise LexosException("Mode must be either 'html' or 'xml'.")
 
-    # Parse the document
     soup = _parse_document(text, mode)
+    elements = _select_elements(
+        soup,
+        selector,
+        attribute=attribute,
+        attribute_value=attribute_value,
+        attribute_filter=attribute_filter,
+        matcher_type=matcher_type,
+    )
 
-    # Find elements matching the selector
-    if not selector:
-        elements = soup.find_all()  # Select all elements
-    else:
-        elements = (
-            soup.select(selector)
-            if selector.startswith(".") or selector.startswith("#")
-            else soup.find_all(selector)
+    if mode == "xml" and not elements:
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+            fallback_soup = _parse_document(text, "html")
+        fallback_elements = _select_elements(
+            fallback_soup,
+            selector,
+            attribute=attribute,
+            attribute_value=attribute_value,
+            attribute_filter=attribute_filter,
+            matcher_type=matcher_type,
         )
-
-    # Filter by attribute or attribute_filter
-    if attribute_filter:
-        elements = _filter_elements_by_attribute(
-            elements, attribute_filter, attribute_value, matcher_type
-        )
-    else:
-        elements = _filter_elements_by_attribute(
-            elements, attribute, attribute_value, matcher_type
-        )
+        if fallback_elements:
+            return fallback_soup, fallback_elements
 
     return soup, elements
 

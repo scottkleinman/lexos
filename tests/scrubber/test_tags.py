@@ -365,6 +365,19 @@ class TestExtractElement:
         expected = "<item role='keep'>B</item>"
         assert normalize_output(processed, "xml") == normalize_output(expected, "xml")
 
+    def test_extract_tei_body_with_doctype_falls_back_to_html_parser(self):
+        """Ensures TEI/XML documents with a DOCTYPE still extract the body element."""
+        xml = '''<!DOCTYPE TEI.2 PUBLIC "-//TEI P4//DTD Main DTD Driver File//EN" "http://www.tei-c.org/Guidelines/DTD/tei2.dtd" [
+<!ENTITY % TEI.XML "INCLUDE">
+]>
+<TEI.2>
+  <teiHeader><fileDesc><titleStmt><title>Test</title></titleStmt></fileDesc></teiHeader>
+  <text><body><div><p>Keep me</p></div></body></text>
+</TEI.2>'''
+        processed = extract_element(xml, "body", mode="xml")
+        assert "Keep me" in processed
+        assert "<body" in processed.lower()
+
     def test_extract_no_match_returns_empty_string(self):
         """Ensures extraction returns an empty string when nothing matches."""
         processed = extract_element("<root><a>1</a></root>", "missing", mode="xml")
