@@ -13,3 +13,7 @@ cov *args :
 # Bump dependency versions
 upgrade:
     uv sync --upgrade
+
+# Delete Zone.Identifier files
+delete-zone:
+    find . -name "*:Zone.Identifier" -type f -delete
