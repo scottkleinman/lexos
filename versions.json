@@ -1,17 +1,5 @@
 [
   {
-    "version": "z-finalcheck-20261222-173947",
-    "title": "z-finalcheck-20261222-173947",
-    "aliases": []
-  },
-  {
-    "version": "z-shadow-20261222-161506",
-    "title": "z-shadow-20261222-161506",
-    "aliases": [
-      "stable-beta"
-    ]
-  },
-  {
     "version": "dev",
     "title": "dev",
     "aliases": []
@@ -32,7 +20,8 @@
     "version": "v0.1.0-beta.31",
     "title": "v0.1.0-beta.31",
     "aliases": [
-      "latest"
+      "latest",
+      "stable-beta"
     ]
   }
 ]
