@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -6,22 +8,26 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="The user documentation for the Lexos Python library.">
       
       
-        <link rel="canonical" href="https://lexos.github.io/en/latest/dev/user_guide/structural_stylometry/">
+      
+        <link rel="canonical" href="https://lexos.github.io/en/latest/user_guide/structural_stylometry/">
+      
+      
       
       
         <link rel="prev" href="../kwic/">
       
       
-        <link rel="next" href="../classifying_texts/">
+        <link rel="next" href="../topic_modeling/mallet/">
       
       
         
       
       
-      <link rel="icon" href="http://lexos.wheatoncollege.edu/static/favicon.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.7">
+      <link rel="icon" href="../../assets/images/favicon.svg">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -29,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -46,16 +58,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
-    
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
   
@@ -64,7 +74,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-CCV9P9432L"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-CCV9P9432L",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-CCV9P9432L",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-CCV9P9432L"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-CCV9P9432L",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-CCV9P9432L",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -86,14 +96,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#analyzing-structural-patterns" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -118,7 +125,8 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -143,20 +151,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -172,55 +180,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/scottkleinman/lexos" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -259,7 +241,7 @@
       <a href="https://github.com/scottkleinman/lexos" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -283,8 +265,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -310,8 +291,7 @@
   <span class="md-ellipsis">
     
   
-    Installation
-  
+  Installation
 
     
   </span>
@@ -336,10 +316,6 @@
       
         
           
-        
-      
-        
-      
         
       
         
@@ -379,8 +355,7 @@
   <span class="md-ellipsis">
     
   
-    User Guide
-  
+  User Guide
 
     
   </span>
@@ -396,21 +371,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    User Guide
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  User Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -423,8 +398,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -435,10 +409,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -451,8 +425,7 @@
   <span class="md-ellipsis">
     
   
-    Loading Texts
-  
+  Loading Texts
 
     
   </span>
@@ -463,16 +436,18 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     
     
+      
+        
       
         
       
@@ -502,8 +477,7 @@
   <span class="md-ellipsis">
     
   
-    Proprocessing Steps
-  
+  Proprocessing Steps
 
     
   </span>
@@ -513,19 +487,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Proprocessing Steps
-  
+  Proprocessing Steps
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -538,8 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -550,10 +523,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -591,8 +564,7 @@
   <span class="md-ellipsis">
     
   
-    Scrubbing Texts
-  
+  Scrubbing Texts
 
     
   </span>
@@ -602,19 +574,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Scrubbing Texts
-  
+  Scrubbing Texts
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -627,8 +599,7 @@
   <span class="md-ellipsis">
     
   
-    Scrubber Overview
-  
+  Scrubber Overview
 
     
   </span>
@@ -639,10 +610,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -655,8 +626,7 @@
   <span class="md-ellipsis">
     
   
-    Normalize
-  
+  Normalize
 
     
   </span>
@@ -667,10 +637,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -683,8 +653,7 @@
   <span class="md-ellipsis">
     
   
-    Remove
-  
+  Remove
 
     
   </span>
@@ -695,10 +664,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -711,8 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Replace
-  
+  Replace
 
     
   </span>
@@ -723,10 +691,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -739,8 +707,7 @@
   <span class="md-ellipsis">
     
   
-    Tags
-  
+  Tags
 
     
   </span>
@@ -751,10 +718,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -767,8 +734,7 @@
   <span class="md-ellipsis">
     
   
-    Internal Components
-  
+  Internal Components
 
     
   </span>
@@ -779,18 +745,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -803,8 +770,7 @@
   <span class="md-ellipsis">
     
   
-    Tokenizing Texts
-  
+  Tokenizing Texts
 
     
   </span>
@@ -815,10 +781,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -831,8 +797,7 @@
   <span class="md-ellipsis">
     
   
-    Cutting Documents
-  
+  Cutting Documents
 
     
   </span>
@@ -843,10 +808,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -859,8 +824,7 @@
   <span class="md-ellipsis">
     
   
-    Filtering Documents
-  
+  Filtering Documents
 
     
   </span>
@@ -871,18 +835,10 @@
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
+                
               
                 
+                  
   
   
   
@@ -895,8 +851,7 @@
   <span class="md-ellipsis">
     
   
-    Using Milestones
-  
+  Using Milestones
 
     
   </span>
@@ -907,10 +862,19 @@
     </li>
   
 
+                
               
-            
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
               
                 
+                  
   
   
   
@@ -923,8 +887,7 @@
   <span class="md-ellipsis">
     
   
-    The Document-Term Matrix
-  
+  The Document-Term Matrix
 
     
   </span>
@@ -935,10 +898,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -951,8 +914,7 @@
   <span class="md-ellipsis">
     
   
-    Visualization
-  
+  Visualization
 
     
   </span>
@@ -963,10 +925,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -988,7 +950,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -999,8 +961,7 @@
   <span class="md-ellipsis">
     
   
-    Managing a Corpus
-  
+  Managing a Corpus
 
     
   </span>
@@ -1010,27 +971,27 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Managing a Corpus
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_7">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Managing a Corpus
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1043,8 +1004,7 @@
   <span class="md-ellipsis">
     
   
-    Working with Records
-  
+  Working with Records
 
     
   </span>
@@ -1055,18 +1015,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1098,7 +1059,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1109,8 +1070,7 @@
   <span class="md-ellipsis">
     
   
-    Analyzing Documents
-  
+  Analyzing Documents
 
     
   </span>
@@ -1120,27 +1080,27 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Analyzing Documents
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_8">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Analyzing Documents
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1164,18 +1124,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8_2" >
         
           
-          <label class="md-nav__link" for="__nav_3_9_2" id="__nav_3_9_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_8_2" id="__nav_3_8_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Clustering
-  
+  Clustering
 
     
   </span>
@@ -1185,19 +1144,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_9_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_9_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_8_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_8_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Clustering
-  
+  Clustering
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1210,8 +1169,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -1222,10 +1180,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1238,8 +1196,7 @@
   <span class="md-ellipsis">
     
   
-    Hierarchical Agglomerative Clustering
-  
+  Hierarchical Agglomerative Clustering
 
     
   </span>
@@ -1250,10 +1207,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1266,8 +1223,7 @@
   <span class="md-ellipsis">
     
   
-    Hierarchical Agglomerative Clustering with SeeTrees
-  
+  Hierarchical Agglomerative Clustering with SeeTrees
 
     
   </span>
@@ -1278,10 +1234,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1294,8 +1250,7 @@
   <span class="md-ellipsis">
     
   
-    K-Means Cluster Analysis
-  
+  K-Means Cluster Analysis
 
     
   </span>
@@ -1306,18 +1261,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1330,8 +1286,7 @@
   <span class="md-ellipsis">
     
   
-    Rolling Windows
-  
+  Rolling Windows
 
     
   </span>
@@ -1342,10 +1297,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1358,8 +1313,7 @@
   <span class="md-ellipsis">
     
   
-    Topwords
-  
+  Topwords
 
     
   </span>
@@ -1370,10 +1324,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1386,8 +1340,7 @@
   <span class="md-ellipsis">
     
   
-    Keywords in Context (KWIC)
-  
+  Keywords in Context (KWIC)
 
     
   </span>
@@ -1398,10 +1351,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1410,7 +1363,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1423,8 +1376,7 @@
   <span class="md-ellipsis">
     
   
-    Structural Stylometry
-  
+  Structural Stylometry
 
     
   </span>
@@ -1434,15 +1386,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Structural Stylometry
-  
+  Structural Stylometry
 
     
   </span>
@@ -1453,7 +1404,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1462,16 +1414,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#get-the-corpus" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Get the Corpus
-      
+      </span>
     </span>
   </a>
   
@@ -1480,9 +1432,9 @@
         <li class="md-nav__item">
   <a href="#create-the-analyzer-object" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Create the Analyzer Object
-      
+      </span>
     </span>
   </a>
   
@@ -1492,9 +1444,9 @@
           <li class="md-nav__item">
   <a href="#view-the-vocabulary" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         View the Vocabulary
-      
+      </span>
     </span>
   </a>
   
@@ -1508,9 +1460,9 @@
         <li class="md-nav__item">
   <a href="#build-the-matrix" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Build the Matrix
-      
+      </span>
     </span>
   </a>
   
@@ -1520,9 +1472,9 @@
           <li class="md-nav__item">
   <a href="#choosing-a-representation-method" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Choosing a Representation Method
-      
+      </span>
     </span>
   </a>
   
@@ -1536,9 +1488,9 @@
         <li class="md-nav__item">
   <a href="#get-delta-distances" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Get Delta Distances
-      
+      </span>
     </span>
   </a>
   
@@ -1547,9 +1499,9 @@
         <li class="md-nav__item">
   <a href="#plot-and-analyze" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Plot and Analyze
-      
+      </span>
     </span>
   </a>
   
@@ -1558,9 +1510,9 @@
         <li class="md-nav__item">
   <a href="#export-the-results" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Export the Results
-      
+      </span>
     </span>
   </a>
   
@@ -1573,46 +1525,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../classifying_texts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Classifying Texts
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+                  
   
   
   
@@ -1632,18 +1557,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
         
           
-          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Topic Modelling
-  
+  Topic Modelling
 
     
   </span>
@@ -1653,19 +1577,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_11">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_9">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Topic Modelling
-  
+  Topic Modelling
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1678,8 +1602,7 @@
   <span class="md-ellipsis">
     
   
-    Topic Modeling with MALLET
-  
+  Topic Modeling with MALLET
 
     
   </span>
@@ -1690,10 +1613,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1706,8 +1629,7 @@
   <span class="md-ellipsis">
     
   
-    Exploring MALLET Topic Models with DFR Browser 2
-  
+  Exploring MALLET Topic Models with DFR Browser 2
 
     
   </span>
@@ -1718,18 +1640,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1755,7 +1678,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1766,8 +1689,7 @@
   <span class="md-ellipsis">
     
   
-    Training Language Models
-  
+  Training Language Models
 
     
   </span>
@@ -1777,27 +1699,27 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_12" id="__nav_3_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_12">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Training Language Models
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_10">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Training Language Models
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1810,8 +1732,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Training Data
-  
+  Getting Training Data
 
     
   </span>
@@ -1822,10 +1743,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1838,8 +1759,7 @@
   <span class="md-ellipsis">
     
   
-    Choosing and Setting Up Base Models
-  
+  Choosing and Setting Up Base Models
 
     
   </span>
@@ -1850,10 +1770,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1866,8 +1786,7 @@
   <span class="md-ellipsis">
     
   
-    Tuning Training Settings
-  
+  Tuning Training Settings
 
     
   </span>
@@ -1878,18 +1797,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1909,8 +1830,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -1994,8 +1914,7 @@
   <span class="md-ellipsis">
     
   
-    API
-  
+  API
 
     
   </span>
@@ -2011,21 +1930,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    API
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  API
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2035,14 +1954,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -2063,15 +1974,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../api/cluster/" class="md-nav__link ">
+            <a href="../../api/classification/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    cluster
-  
+  classification
 
     
   </span>
@@ -2087,35 +1997,34 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    cluster
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  classification
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../api/cluster/bootstrap_consensus/" class="md-nav__link">
+      <a href="../../api/classification/classifier/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    bootstrap_consensus
-  
+  classifier
 
     
   </span>
@@ -2126,24 +2035,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../api/cluster/clustermap/" class="md-nav__link">
+      <a href="../../api/classification/sklearn_pipeline/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    clustermap
-  
+  sklearn_pipeline
 
     
   </span>
@@ -2154,24 +2062,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../api/cluster/dendrogram/" class="md-nav__link">
+      <a href="../../api/classification/spacy_pipeline/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    dendrogram
-  
+  spacy_pipeline
 
     
   </span>
@@ -2182,130 +2089,19 @@
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/cluster/kmeans/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    kmeans
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/cluster/plotly_dendrogram/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    plotly_dendrogram
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/cluster/seetrees/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    seetrees
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/cluster/sync_script/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    sync_script.md
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2315,6 +2111,14 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -2335,15 +2139,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../api/classification/" class="md-nav__link ">
+            <a href="../../api/cluster/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    classification
-  
+  cluster
 
     
   </span>
@@ -2359,35 +2162,34 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    classification
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  cluster
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../api/classification/classifier/" class="md-nav__link">
+      <a href="../../api/cluster/bootstrap_consensus/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    classifier
-  
+  bootstrap_consensus
 
     
   </span>
@@ -2398,24 +2200,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../api/classification/sklearn_pipeline/" class="md-nav__link">
+      <a href="../../api/cluster/clustermap/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    sklearn_pipeline
-  
+  clustermap
 
     
   </span>
@@ -2426,24 +2227,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../api/classification/spacy_pipeline/" class="md-nav__link">
+      <a href="../../api/cluster/dendrogram/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    spacy_pipeline
-  
+  dendrogram
 
     
   </span>
@@ -2454,18 +2254,127 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cluster/kmeans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  kmeans
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cluster/plotly_dendrogram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  plotly_dendrogram
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cluster/seetrees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  seetrees
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/cluster/sync_script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  sync_script.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2478,8 +2387,7 @@
   <span class="md-ellipsis">
     
   
-    constants
-  
+  constants
 
     
   </span>
@@ -2490,10 +2398,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2538,8 +2446,7 @@
   <span class="md-ellipsis">
     
   
-    corpus
-  
+  corpus
 
     
   </span>
@@ -2555,21 +2462,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    corpus
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_5">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  corpus
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2582,8 +2489,7 @@
   <span class="md-ellipsis">
     
   
-    corpus
-  
+  corpus
 
     
   </span>
@@ -2594,10 +2500,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2610,8 +2516,7 @@
   <span class="md-ellipsis">
     
   
-    corpus_analysis_report
-  
+  corpus_analysis_report
 
     
   </span>
@@ -2622,10 +2527,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2638,8 +2543,7 @@
   <span class="md-ellipsis">
     
   
-    corpus_stats
-  
+  corpus_stats
 
     
   </span>
@@ -2650,10 +2554,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2666,8 +2570,7 @@
   <span class="md-ellipsis">
     
   
-    record
-  
+  record
 
     
   </span>
@@ -2678,10 +2581,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2694,8 +2597,7 @@
   <span class="md-ellipsis">
     
   
-    utils
-  
+  utils
 
     
   </span>
@@ -2706,10 +2608,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2722,8 +2624,7 @@
   <span class="md-ellipsis">
     
   
-    sqlite.database
-  
+  sqlite.database
 
     
   </span>
@@ -2734,10 +2635,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2750,8 +2651,7 @@
   <span class="md-ellipsis">
     
   
-    sqlite.integration
-  
+  sqlite.integration
 
     
   </span>
@@ -2762,18 +2662,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2810,8 +2711,7 @@
   <span class="md-ellipsis">
     
   
-    cutter
-  
+  cutter
 
     
   </span>
@@ -2827,21 +2727,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    cutter
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_6">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  cutter
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2854,8 +2754,7 @@
   <span class="md-ellipsis">
     
   
-    spacy_attrs
-  
+  spacy_attrs
 
     
   </span>
@@ -2866,10 +2765,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2882,8 +2781,7 @@
   <span class="md-ellipsis">
     
   
-    text_cutter
-  
+  text_cutter
 
     
   </span>
@@ -2894,10 +2792,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2910,8 +2808,7 @@
   <span class="md-ellipsis">
     
   
-    token_cutter
-  
+  token_cutter
 
     
   </span>
@@ -2922,18 +2819,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2966,8 +2864,7 @@
   <span class="md-ellipsis">
     
   
-    dtm
-  
+  dtm
 
     
   </span>
@@ -2983,21 +2880,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    dtm
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_7">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  dtm
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3010,8 +2907,7 @@
   <span class="md-ellipsis">
     
   
-    dtm
-  
+  dtm
 
     
   </span>
@@ -3022,18 +2918,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3046,8 +2943,7 @@
   <span class="md-ellipsis">
     
   
-    exceptions
-  
+  exceptions
 
     
   </span>
@@ -3058,10 +2954,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3094,8 +2990,7 @@
   <span class="md-ellipsis">
     
   
-    filter
-  
+  filter
 
     
   </span>
@@ -3111,21 +3006,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    filter
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_9">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  filter
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3138,8 +3033,7 @@
   <span class="md-ellipsis">
     
   
-    filters
-  
+  filters
 
     
   </span>
@@ -3150,18 +3044,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3200,8 +3095,7 @@
   <span class="md-ellipsis">
     
   
-    io
-  
+  io
 
     
   </span>
@@ -3217,21 +3111,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    io
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_10">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  io
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3244,8 +3138,7 @@
   <span class="md-ellipsis">
     
   
-    base_loader
-  
+  base_loader
 
     
   </span>
@@ -3256,10 +3149,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3272,8 +3165,7 @@
   <span class="md-ellipsis">
     
   
-    data_loader
-  
+  data_loader
 
     
   </span>
@@ -3284,10 +3176,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3300,8 +3192,7 @@
   <span class="md-ellipsis">
     
   
-    loader
-  
+  loader
 
     
   </span>
@@ -3312,10 +3203,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3328,8 +3219,7 @@
   <span class="md-ellipsis">
     
   
-    parallel_loader
-  
+  parallel_loader
 
     
   </span>
@@ -3340,18 +3230,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3364,8 +3255,7 @@
   <span class="md-ellipsis">
     
   
-    kwic
-  
+  kwic
 
     
   </span>
@@ -3376,10 +3266,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3392,8 +3282,7 @@
   <span class="md-ellipsis">
     
   
-    language_model
-  
+  language_model
 
     
   </span>
@@ -3404,10 +3293,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3446,8 +3335,7 @@
   <span class="md-ellipsis">
     
   
-    milestones
-  
+  milestones
 
     
   </span>
@@ -3463,21 +3351,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_13">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    milestones
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_13">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  milestones
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3490,8 +3378,7 @@
   <span class="md-ellipsis">
     
   
-    span_milestones
-  
+  span_milestones
 
     
   </span>
@@ -3502,10 +3389,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3518,8 +3405,7 @@
   <span class="md-ellipsis">
     
   
-    string_milestones
-  
+  string_milestones
 
     
   </span>
@@ -3530,10 +3416,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3546,8 +3432,7 @@
   <span class="md-ellipsis">
     
   
-    token_milestones
-  
+  token_milestones
 
     
   </span>
@@ -3558,10 +3443,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3574,8 +3459,7 @@
   <span class="md-ellipsis">
     
   
-    util
-  
+  util
 
     
   </span>
@@ -3586,18 +3470,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3634,8 +3519,7 @@
   <span class="md-ellipsis">
     
   
-    rolling_windows
-  
+  rolling_windows
 
     
   </span>
@@ -3651,21 +3535,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_14">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    rolling_windows
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_14">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  rolling_windows
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3678,8 +3562,7 @@
   <span class="md-ellipsis">
     
   
-    rolling_windows
-  
+  rolling_windows
 
     
   </span>
@@ -3690,10 +3573,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3732,8 +3615,7 @@
   <span class="md-ellipsis">
     
   
-    calculators
-  
+  calculators
 
     
   </span>
@@ -3749,21 +3631,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_14_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_14_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    calculators
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_14_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_14_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  calculators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3776,8 +3658,7 @@
   <span class="md-ellipsis">
     
   
-    averages
-  
+  averages
 
     
   </span>
@@ -3788,10 +3669,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3804,8 +3685,7 @@
   <span class="md-ellipsis">
     
   
-    base_calculator
-  
+  base_calculator
 
     
   </span>
@@ -3816,10 +3696,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3832,8 +3712,7 @@
   <span class="md-ellipsis">
     
   
-    counts
-  
+  counts
 
     
   </span>
@@ -3844,10 +3723,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3860,8 +3739,7 @@
   <span class="md-ellipsis">
     
   
-    ratios
-  
+  ratios
 
     
   </span>
@@ -3872,18 +3750,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3920,8 +3799,7 @@
   <span class="md-ellipsis">
     
   
-    plotters
-  
+  plotters
 
     
   </span>
@@ -3937,21 +3815,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_14_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_14_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    plotters
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_14_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_14_4">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  plotters
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -3964,8 +3842,7 @@
   <span class="md-ellipsis">
     
   
-    base_plotter
-  
+  base_plotter
 
     
   </span>
@@ -3976,10 +3853,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3992,8 +3869,7 @@
   <span class="md-ellipsis">
     
   
-    plotly_plotter
-  
+  plotly_plotter
 
     
   </span>
@@ -4004,10 +3880,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4020,8 +3896,7 @@
   <span class="md-ellipsis">
     
   
-    simple_plotter
-  
+  simple_plotter
 
     
   </span>
@@ -4032,26 +3907,28 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4100,8 +3977,7 @@
   <span class="md-ellipsis">
     
   
-    scrubber
-  
+  scrubber
 
     
   </span>
@@ -4117,21 +3993,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_15">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    scrubber
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_15">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  scrubber
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -4144,8 +4020,7 @@
   <span class="md-ellipsis">
     
   
-    normalize
-  
+  normalize
 
     
   </span>
@@ -4156,10 +4031,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4172,8 +4047,7 @@
   <span class="md-ellipsis">
     
   
-    pipeline
-  
+  pipeline
 
     
   </span>
@@ -4184,10 +4058,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4200,8 +4074,7 @@
   <span class="md-ellipsis">
     
   
-    registry
-  
+  registry
 
     
   </span>
@@ -4212,10 +4085,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4228,8 +4101,7 @@
   <span class="md-ellipsis">
     
   
-    remove
-  
+  remove
 
     
   </span>
@@ -4240,10 +4112,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4256,8 +4128,7 @@
   <span class="md-ellipsis">
     
   
-    replace
-  
+  replace
 
     
   </span>
@@ -4268,10 +4139,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4284,8 +4155,7 @@
   <span class="md-ellipsis">
     
   
-    resources
-  
+  resources
 
     
   </span>
@@ -4296,10 +4166,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4312,8 +4182,7 @@
   <span class="md-ellipsis">
     
   
-    scrubber
-  
+  scrubber
 
     
   </span>
@@ -4324,10 +4193,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4340,8 +4209,7 @@
   <span class="md-ellipsis">
     
   
-    tags
-  
+  tags
 
     
   </span>
@@ -4352,10 +4220,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4368,8 +4236,7 @@
   <span class="md-ellipsis">
     
   
-    utils
-  
+  utils
 
     
   </span>
@@ -4380,88 +4247,46 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../../api/structural_stylometry/" class="md-nav__link">
         
-          
-        
-      
-    
-    
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_16" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../api/structural_stylometry/" class="md-nav__link ">
-              
   
   
   <span class="md-ellipsis">
     
   
-    structural_stylometry
-  
+  structural_stylometry
 
     
   </span>
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_5_16" id="__nav_5_16_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_16">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    structural_stylometry
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-          </ul>
-        </nav>
-      
+      </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4498,8 +4323,7 @@
   <span class="md-ellipsis">
     
   
-    tokenizer
-  
+  tokenizer
 
     
   </span>
@@ -4515,21 +4339,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_17_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_17">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    tokenizer
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_17_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_17">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  tokenizer
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -4542,8 +4366,7 @@
   <span class="md-ellipsis">
     
   
-    tokenizer
-  
+  tokenizer
 
     
   </span>
@@ -4554,10 +4377,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4570,8 +4393,7 @@
   <span class="md-ellipsis">
     
   
-    ngrams
-  
+  ngrams
 
     
   </span>
@@ -4582,10 +4404,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4598,8 +4420,7 @@
   <span class="md-ellipsis">
     
   
-    whitespace_counter
-  
+  whitespace_counter
 
     
   </span>
@@ -4610,18 +4431,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4658,8 +4480,7 @@
   <span class="md-ellipsis">
     
   
-    topic_modeling
-  
+  topic_modeling
 
     
   </span>
@@ -4675,21 +4496,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_18_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_18">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    topic_modeling
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_18_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_18">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  topic_modeling
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -4702,8 +4523,7 @@
   <span class="md-ellipsis">
     
   
-    mallet
-  
+  mallet
 
     
   </span>
@@ -4714,10 +4534,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4730,8 +4550,7 @@
   <span class="md-ellipsis">
     
   
-    llm_labeler
-  
+  llm_labeler
 
     
   </span>
@@ -4742,10 +4561,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4758,8 +4577,7 @@
   <span class="md-ellipsis">
     
   
-    dfr_browser2
-  
+  dfr_browser2
 
     
   </span>
@@ -4770,18 +4588,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4820,8 +4639,7 @@
   <span class="md-ellipsis">
     
   
-    topwords
-  
+  topwords
 
     
   </span>
@@ -4837,21 +4655,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_19_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_19">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    topwords
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_19_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_19">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  topwords
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -4864,8 +4682,7 @@
   <span class="md-ellipsis">
     
   
-    compare
-  
+  compare
 
     
   </span>
@@ -4876,10 +4693,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4892,8 +4709,7 @@
   <span class="md-ellipsis">
     
   
-    mann_whitney
-  
+  mann_whitney
 
     
   </span>
@@ -4904,10 +4720,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4920,8 +4736,7 @@
   <span class="md-ellipsis">
     
   
-    ztest
-  
+  ztest
 
     
   </span>
@@ -4932,10 +4747,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4976,8 +4791,7 @@
   <span class="md-ellipsis">
     
   
-    keyterms
-  
+  keyterms
 
     
   </span>
@@ -4993,21 +4807,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_19_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_19_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    keyterms
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_19_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_19_5">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  keyterms
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -5020,8 +4834,7 @@
   <span class="md-ellipsis">
     
   
-    keyterms_util
-  
+  keyterms_util
 
     
   </span>
@@ -5032,10 +4845,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5048,8 +4861,7 @@
   <span class="md-ellipsis">
     
   
-    scake
-  
+  scake
 
     
   </span>
@@ -5060,10 +4872,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5076,8 +4888,7 @@
   <span class="md-ellipsis">
     
   
-    sgrank
-  
+  sgrank
 
     
   </span>
@@ -5088,10 +4899,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5104,8 +4915,7 @@
   <span class="md-ellipsis">
     
   
-    textrank
-  
+  textrank
 
     
   </span>
@@ -5116,10 +4926,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5132,8 +4942,7 @@
   <span class="md-ellipsis">
     
   
-    yake
-  
+  yake
 
     
   </span>
@@ -5144,26 +4953,28 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5176,8 +4987,7 @@
   <span class="md-ellipsis">
     
   
-    util
-  
+  util
 
     
   </span>
@@ -5188,10 +4998,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5228,8 +5038,7 @@
   <span class="md-ellipsis">
     
   
-    visualization
-  
+  visualization
 
     
   </span>
@@ -5245,21 +5054,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_21_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_21">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    visualization
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_21_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_21">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  visualization
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -5272,8 +5081,7 @@
   <span class="md-ellipsis">
     
   
-    Bubble Visualizations
-  
+  Bubble Visualizations
 
     
   </span>
@@ -5284,10 +5092,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5300,8 +5108,7 @@
   <span class="md-ellipsis">
     
   
-    Word Clouds
-  
+  Word Clouds
 
     
   </span>
@@ -5312,10 +5119,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5328,8 +5135,7 @@
   <span class="md-ellipsis">
     
   
-    The `processors` Module
-  
+  The `processors` Module
 
     
   </span>
@@ -5340,18 +5146,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -5399,8 +5207,7 @@
   <span class="md-ellipsis">
     
   
-    Development
-  
+  Development
 
     
   </span>
@@ -5416,21 +5223,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Development
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Development
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -5443,8 +5250,7 @@
   <span class="md-ellipsis">
     
   
-    Setup
-  
+  Setup
 
     
   </span>
@@ -5455,10 +5261,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5471,8 +5277,7 @@
   <span class="md-ellipsis">
     
   
-    Code Conventions
-  
+  Code Conventions
 
     
   </span>
@@ -5483,10 +5288,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5499,8 +5304,7 @@
   <span class="md-ellipsis">
     
   
-    Creating Features
-  
+  Creating Features
 
     
   </span>
@@ -5511,10 +5315,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5527,8 +5331,7 @@
   <span class="md-ellipsis">
     
   
-    Testing
-  
+  Testing
 
     
   </span>
@@ -5539,10 +5342,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5555,8 +5358,7 @@
   <span class="md-ellipsis">
     
   
-    Documentation
-  
+  Documentation
 
     
   </span>
@@ -5567,10 +5369,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -5590,8 +5393,7 @@
   <span class="md-ellipsis">
     
   
-    Credits
-  
+  Credits
 
     
   </span>
@@ -5613,10 +5415,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -5625,16 +5441,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#get-the-corpus" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Get the Corpus
-      
+      </span>
     </span>
   </a>
   
@@ -5643,9 +5459,9 @@
         <li class="md-nav__item">
   <a href="#create-the-analyzer-object" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Create the Analyzer Object
-      
+      </span>
     </span>
   </a>
   
@@ -5655,9 +5471,9 @@
           <li class="md-nav__item">
   <a href="#view-the-vocabulary" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         View the Vocabulary
-      
+      </span>
     </span>
   </a>
   
@@ -5671,9 +5487,9 @@
         <li class="md-nav__item">
   <a href="#build-the-matrix" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Build the Matrix
-      
+      </span>
     </span>
   </a>
   
@@ -5683,9 +5499,9 @@
           <li class="md-nav__item">
   <a href="#choosing-a-representation-method" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Choosing a Representation Method
-      
+      </span>
     </span>
   </a>
   
@@ -5699,9 +5515,9 @@
         <li class="md-nav__item">
   <a href="#get-delta-distances" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Get Delta Distances
-      
+      </span>
     </span>
   </a>
   
@@ -5710,9 +5526,9 @@
         <li class="md-nav__item">
   <a href="#plot-and-analyze" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Plot and Analyze
-      
+      </span>
     </span>
   </a>
   
@@ -5721,9 +5537,9 @@
         <li class="md-nav__item">
   <a href="#export-the-results" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Export the Results
-      
+      </span>
     </span>
   </a>
   
@@ -5740,16 +5556,131 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../analyzing_documents/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Analyzing Documents
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
-
   
   
 
 
-<h1 id="analyzing-structural-patterns">Analyzing Structural Patterns<a class="headerlink" href="#analyzing-structural-patterns" title="Permanent link">¤</a></h1>
+<h1 id="analyzing-structural-patterns">Analyzing Structural Patterns<a class="headerlink" href="#analyzing-structural-patterns" title="Permanent link">&para;</a></h1>
 <p>Texts are composed not just of tokens but of a variety of structural elements, including punctuation, spacing, and formatting. These elements can be used to identify stylistic patterns in a corpus. For example, some authors may use more exclamation points than others, or they may have a preference for two spaces at the end of a sentence. By analyzing these patterns as linguistic features, we can gain insights into the writing style of different authors.</p>
 <p>Whilst markup languages like XML can be used to explicitly encode structural information, most corpora are not marked up in this way. Plain written texts typically use punctuation and spacing to convey structure. The Lexos <code>StructuralAnalyzer</code> class is designed to provide a convenient workflow for extracting and analyzing the significance of these structural features from a corpus.</p>
 <p>To get started, import the <code>StructuralAnalyzer</code> class from the <code>lexos.structural_stylometry</code> module. You can also import the <code>Loader</code> and <code>Corpus</code> classes if you want to load your data from files or a Lexos corpus.</p>
@@ -5760,7 +5691,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loader</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Corpus</span>
 </span></code></pre></div>
-<h2 id="get-the-corpus">Get the Corpus<a class="headerlink" href="#get-the-corpus" title="Permanent link">¤</a></h2>
+<h2 id="get-the-corpus">Get the Corpus<a class="headerlink" href="#get-the-corpus" title="Permanent link">&para;</a></h2>
 <p>We'll illustrate the various ways of getting a corpus into the <code>StructuralAnalyzer</code> class using a small dictionary of labels and raw text strings. You can pass this dictionary directly to the <code>StructuralAnalyzer</code> class. In the examples below, we will use a small sample corpus in this format. however, you can also load files with the Lexos <code>loader</code> module and pass the Lexos <code>Loader</code> object. If you have a <code>Corpus</code>, you can also pass it directly to the <code>StructuralAnalyzer</code> class. Here are some code samples:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">sample_corpus</span> <span class="o">=</span> <span class="p">{</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">&quot;AuthorA_Doc1&quot;</span><span class="p">:</span> <span class="s2">&quot;Thus, it came to pass; the empire fell,  not by sword, but by time. </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span>
@@ -5800,7 +5731,7 @@
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">analyzer</span> <span class="o">=</span> <span class="n">StructuralAnalyzer</span><span class="p">(</span><span class="n">corpus</span><span class="o">=</span><span class="n">lexos_corpus</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 <p>We'll discuss the creation of the <code>StructuralAnalyzer</code> object in more detail below, but for now, you can see that the <code>corpus</code> argument can accept a variety of data types.</p>
-<h2 id="create-the-analyzer-object">Create the Analyzer Object<a class="headerlink" href="#create-the-analyzer-object" title="Permanent link">¤</a></h2>
+<h2 id="create-the-analyzer-object">Create the Analyzer Object<a class="headerlink" href="#create-the-analyzer-object" title="Permanent link">&para;</a></h2>
 <p>The <code>StructuralAnalyzer</code> object is instantiated with your corpus data and a variety of settings:</p>
 <ul>
 <li><code>min_punctuation_threshold</code>: The minumum number of punctuation marks required per document. The default is 20.</li>
@@ -5820,12 +5751,12 @@
 </span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">feature_mode</span><span class="o">=</span><span class="s2">&quot;structural_only&quot;</span> <span class="c1"># This mode includes punctuation and spacing, but excludes words</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">)</span>
 </span></code></pre></div>
-<h3 id="view-the-vocabulary">View the Vocabulary<a class="headerlink" href="#view-the-vocabulary" title="Permanent link">¤</a></h3>
+<h3 id="view-the-vocabulary">View the Vocabulary<a class="headerlink" href="#view-the-vocabulary" title="Permanent link">&para;</a></h3>
 <p>If your input data consists of raw text strings and you set <code>include_whitespace</code> to <code>True</code>, your documents are pre-processed to convert double spaces, multiple newlines, and trailing whitespace to <code>[WS_DOUBLE_SPACE]</code>, <code>[WS_MULTIPLE_NEWLINE]</code>, and <code>[WS_TRAILING_SPACE]</code>. This allows them to be counted as tokens when the documents are converted to spaCy <code>Doc</code> objects.</p>
 <p>In many cases, you will not want these features to be counted because they may be indicators of OCR errors or other formatting irregularities, rather than stylistically significant features. It is thus a good idea to inspect the vocabulary in the the <code>StructuralAnalyzer</code> object before proceeding.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">analyzer</span><span class="o">.</span><span class="n">vocabulary</span><span class="p">)</span>
 </span></code></pre></div>
-<h2 id="build-the-matrix">Build the Matrix<a class="headerlink" href="#build-the-matrix" title="Permanent link">¤</a></h2>
+<h2 id="build-the-matrix">Build the Matrix<a class="headerlink" href="#build-the-matrix" title="Permanent link">&para;</a></h2>
 <p>You are now ready to build a frequency matrix to represent our corpus data. By default, the <code>get_feature_matrix</code> method uses Term Frequency-Inverse Document Frequency (TF-IDF), which we specify explicitly in the code below.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">matrix</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">get_feature_matrix</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;tfidf&quot;</span><span class="p">)</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="p">)</span>
@@ -5835,10 +5766,10 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">df</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">to_df</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;tfidf&quot;</span><span class="p">)</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 </span></code></pre></div>
-<h3 id="choosing-a-representation-method">Choosing a Representation Method<a class="headerlink" href="#choosing-a-representation-method" title="Permanent link">¤</a></h3>
+<h3 id="choosing-a-representation-method">Choosing a Representation Method<a class="headerlink" href="#choosing-a-representation-method" title="Permanent link">&para;</a></h3>
 <p>Using raw counts can be statistically misleading if your documents vary in length. For this reason, the default method is "tfidf". However, because punctuation occurs at vastly higher frequencies than individual words, standard TF-IDF can occasionally over-penalize punctuation marks across a small corpus. To fix this, we use raw instead of log-scaled term frequencies (TF), combined with standard Inverse Document Frequency (IDF).<a href="https://www.jamesbowman.me/post/semantic-analysis-of-webpages-with-machine-learning-in-go/">^1</a></p>
 <p>For an alternative approach, we can use the Burrows' Z method. This method normalizes the raw relative frequencies into standard deviations away from the corpus mean (Z-scores). The output is a matrix of shape (<code>number_of_docs</code>, <code>number_of_features</code>).</p>
-<h2 id="get-delta-distances">Get Delta Distances<a class="headerlink" href="#get-delta-distances" title="Permanent link">¤</a></h2>
+<h2 id="get-delta-distances">Get Delta Distances<a class="headerlink" href="#get-delta-distances" title="Permanent link">&para;</a></h2>
 <p>A common way to use such frequency data is to transform the matrix into a distance matrix to analyse vector similarities between documents.</p>
 <p>There are many metrics to calculate distances between features of a frequency matrix. We'll start with the Classic Burrows' Delta, which calculates the Manhattan distance (mean absolute difference) between the Z-scores of two documents. The output is a pairwise distance matrix of shape (<code>number_of_docs</code>, <code>number_of_docs</code>).</p>
 <p>You can view the distance between two documents by indexing into the matrix. For example, <code>delta_distances[0, 1]</code> gives the distance between the first and second documents in the corpus.</p>
@@ -5859,7 +5790,7 @@
 <p>The output of <code>get_distance_matrix</code> can also be viewed as a pandas DataFrame with <code>as_df=True</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">quad_delta_distances_df</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">get_distance_matrix</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;quadratic&quot;</span><span class="p">,</span> <span class="n">as_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
-<h2 id="plot-and-analyze">Plot and Analyze<a class="headerlink" href="#plot-and-analyze" title="Permanent link">¤</a></h2>
+<h2 id="plot-and-analyze">Plot and Analyze<a class="headerlink" href="#plot-and-analyze" title="Permanent link">&para;</a></h2>
 <p>Distance matrices can be difficult for humans to read, so it is common to plot visualizations which capture their qualities. This can allow us to view exactly which punctuation marks, words, or whitespace behaviors are discriminating features in our documents.</p>
 <p>The <code>visualize</code> method generates a dendrogram and a Principal Component Analysis (PCA) plot showing document similarity. The layout of the PCA plot is driven by PCA components (loadings) that represent the linear combination of the original features. A high positive or negative loading means that feature heavily influences where a text lands along that specific PCA axis.<a href="http://www2.imm.dtu.dk/courses/02450/DemoInterpretPCA.html">^3</a></p>
 <p>You can build these plots with the <code>visualize</code> function. The function takes the method and the top number of features to show for each principal component. Optionally, you can hide the plots or the loadings with <code>show_plots</code> and <code>show_loadings</code> (by default, set to <code>True</code>).</p>
@@ -5870,10 +5801,12 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">loadings</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">get_loadings</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;burrows_z&quot;</span><span class="p">)</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">loadings</span><span class="p">[</span><span class="s2">&quot;PC1&quot;</span><span class="p">])</span>
 </span></code></pre></div>
-<h2 id="export-the-results">Export the Results<a class="headerlink" href="#export-the-results" title="Permanent link">¤</a></h2>
+<h2 id="export-the-results">Export the Results<a class="headerlink" href="#export-the-results" title="Permanent link">&para;</a></h2>
 <p>The <code>to_csv</code> function allows you to export your matrix to a CSV file in a format compatible with R's <code>stylo</code> package: The generated layout places variables as columns and observations as rows. If you are feeding this into standard R workflows, this aligns directly with standard <code>read.csv(file, row.names=1)</code> matrix construction templates.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">analyzer</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">filepath</span><span class="o">=</span><span class="s2">&quot;burrows_z_loadings.csv&quot;</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;burrows_z&quot;</span><span class="p">)</span>
 </span></code></pre></div>
+
+
 
 
 
@@ -5914,12 +5847,14 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -5927,45 +5862,59 @@
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kwic/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Keywords in Context (KWIC)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Keywords in Context (KWIC)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../topic_modeling/mallet/" class="md-footer__link md-footer__link--next" aria-label="Next: Topic Modeling with MALLET">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Topic Modeling with MALLET
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
       Copyright &copy; 2022- <a href="https://wheatoncollege.edu/academics/special-projects-initiatives/lexomics/" target="_blank">The Lexomics Project</a>
+
     </div>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
-      
-        
-<div class="md-social">
-  
-    
-    
-    
-    
-      
-      
-    
-    <a href="http://lexos.wheatoncollege.edu/" target="_blank" rel="noopener" title="lexos.wheatoncollege.edu" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
-    </a>
-  
-    
-    
-    
-    
-      
-      
-    
-    <a href="https://github.com/scottkleinman/uv_lexos/" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -5975,7 +5924,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -5983,10 +5932,17 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../js/extra.js"></script>
       
     
   </body>
