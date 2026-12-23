@@ -337,7 +337,9 @@ def label_mallet_topics(
     return topic_labels
 
 
-def create_topic_labeler_client(provider: str, **client_kwargs) -> TopicLabelerClient:
+def create_topic_labeler_client(
+    provider: str, **client_kwargs: Any
+) -> TopicLabelerClient:
     """Create a client from a registered provider name.
 
     Args:
