@@ -1,0 +1,14 @@
+/* Headings: abbreviated labels like Material */
+.md-sidebar .doc-symbol-heading.doc-symbol-module::after { content: "mod"; }
+.md-sidebar .doc-symbol-heading.doc-symbol-class::after { content: "class"; }
+.md-sidebar .doc-symbol-heading.doc-symbol-function::after { content: "func"; }
+.md-sidebar .doc-symbol-heading.doc-symbol-method::after { content: "meth"; }
+.md-sidebar .doc-symbol-heading.doc-symbol-attribute::after { content: "attr"; }
+.md-sidebar .doc-symbol-heading.doc-symbol-type_alias::after { content: "type"; }
+
+/* Table of Contents: word labels instead of single letters */
+.md-sidebar .doc-symbol-toc.doc-symbol-module::after { content: "mod"; }
+.md-sidebar .doc-symbol-toc.doc-symbol-class::after { content: "class"; }
+.md-sidebar .doc-symbol-toc.doc-symbol-function::after { content: "func"; }
+.md-sidebar .doc-symbol-toc.doc-symbol-method::after { content: "meth"; }
+.md-sidebar .doc-symbol-toc.doc-symbol-attribute::after { content: "attr"; }
