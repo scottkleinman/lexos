@@ -2,7 +2,8 @@
 
 Compatibility MLP classification pipeline built on the Lexos sklearn backend.
 
-Last Updated: November 23, 2026
+Last Updated: December 30, 2026
+Last Tested: December 30, 2026
 """
 
 from typing import Any, Literal, Sequence
@@ -99,9 +100,7 @@ class MLPClassifierPipeline(SklearnClassifierPipeline):
         super().__init__(**data)
         if data.get("estimator") is None:
             if MLPClassifier is None:
-                raise ImportError(
-                    "scikit-learn is required for MLPClassifierPipeline."
-                )
+                raise ImportError("scikit-learn is required for MLPClassifierPipeline.")
             self.estimator = MLPClassifier(
                 hidden_layer_sizes=self.hidden_layer_sizes,
                 activation=self.activation,
@@ -136,7 +135,9 @@ class MLPClassifierPipeline(SklearnClassifierPipeline):
             )
         return token_lists
 
-    def _normalize_active_features(self, active_features: Any | None) -> list[str] | None:
+    def _normalize_active_features(
+        self, active_features: Any | None
+    ) -> list[str] | None:
         """Normalize feature selectors to a list of feature names."""
         if active_features is None:
             return None
@@ -166,12 +167,16 @@ class MLPClassifierPipeline(SklearnClassifierPipeline):
             return matrix.loc[:, selected]
 
         index_map = {feature: idx for idx, feature in enumerate(baseline_features)}
-        valid_indices = [index_map[feature] for feature in selected if feature in index_map]
+        valid_indices = [
+            index_map[feature] for feature in selected if feature in index_map
+        ]
         if isinstance(matrix, np.ndarray):
             return matrix[:, valid_indices]
         return matrix.tocsr()[:, valid_indices]
 
-    def _apply_smote(self, feature_matrix: Any, labels: np.ndarray) -> tuple[Any, np.ndarray]:
+    def _apply_smote(
+        self, feature_matrix: Any, labels: np.ndarray
+    ) -> tuple[Any, np.ndarray]:
         """Apply SMOTE oversampling when enabled."""
         if not self.use_smote:
             return feature_matrix, labels
