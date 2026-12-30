@@ -2,7 +2,7 @@
 
 Coverage: 99%. Missing: 226, 303, 494
 
-Last Updated: September 8, 2026
+Last Updated: December 30, 2026
 """
 
 import json
@@ -40,6 +40,7 @@ class FakeLDA:
         self.n_features_in_ = 3
 
     def fit(self, docs):
+        """Fit the fake LDA model to the given documents."""
         self.docs_ = docs
         return self
 
