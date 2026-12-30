@@ -1,6 +1,9 @@
 """__init__.py.
 
 Annotating `get_embedder` with `@validate_call` and a `Literal` type for `backend` ensures invalid backend names or bad parameter types raise clean Pydantic `ValidationErrors` automatically.
+
+Last Updated: 12 December 2026
+Last Tested: 12 December 2026
 """
 
 from typing import Any, Literal

@@ -1353,6 +1353,8 @@ dependencies = [
 
 [package.optional-dependencies]
 embeddings-all = [
+    { name = "accelerate" },
+    { name = "datasets" },
     { name = "fastembed" },
     { name = "ollama" },
     { name = "sentence-transformers" },
@@ -1371,6 +1373,10 @@ embeddings-onnx = [
 ]
 embeddings-st = [
     { name = "sentence-transformers" },
+]
+embeddings-training = [
+    { name = "accelerate" },
+    { name = "datasets" },
 ]
 gpu = [
     { name = "cupy-cuda12x" },
@@ -1409,11 +1415,13 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "accelerate", marker = "extra == 'embeddings-training'", specifier = ">=1.16.0" },
     { name = "beautifulsoup4", specifier = ">=4.13.0" },
     { name = "biopython", specifier = ">=1.88" },
     { name = "chardet", specifier = ">=5.2.0" },
     { name = "cupy-cuda12x", marker = "extra == 'gpu'", specifier = ">=13.0.0" },
     { name = "cytoolz", specifier = ">=1.0.1" },
+    { name = "datasets", marker = "extra == 'embeddings-training'", specifier = ">=5.2.0" },
     { name = "fastcluster", specifier = ">=1.3.0" },
     { name = "fastembed", marker = "extra == 'embeddings-onnx'", specifier = ">=0.3.0" },
     { name = "html-to-markdown", specifier = ">=2.8.3" },
@@ -1421,7 +1429,7 @@ requires-dist = [
     { name = "ipywidgets", specifier = ">=8.1.6" },
     { name = "javaobj-py3", specifier = ">=0.4.4" },
     { name = "kaleido", specifier = ">=1.0.0" },
-    { name = "lexos", extras = ["embeddings-onnx", "embeddings-ollama", "embeddings-st", "embeddings-hf"], marker = "extra == 'embeddings-all'" },
+    { name = "lexos", extras = ["embeddings-onnx", "embeddings-ollama", "embeddings-st", "embeddings-hf", "embeddings-training"], marker = "extra == 'embeddings-all'" },
     { name = "matplotlib", specifier = ">=3.10.0" },
     { name = "msgpack", specifier = ">=1.2.4" },
     { name = "natsort", specifier = ">=8.4.0" },
@@ -1460,7 +1468,7 @@ requires-dist = [
     { name = "transformers", marker = "extra == 'embeddings-hf'", specifier = ">=4.40.0" },
     { name = "wordcloud", specifier = ">=1.9.4" },
 ]
-provides-extras = ["gpu", "transformers", "embeddings-onnx", "embeddings-ollama", "embeddings-st", "embeddings-hf", "embeddings-all"]
+provides-extras = ["gpu", "transformers", "embeddings-onnx", "embeddings-ollama", "embeddings-st", "embeddings-hf", "embeddings-training", "embeddings-all"]
 
 [package.metadata.requires-dev]
 dev = [

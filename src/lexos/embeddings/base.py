@@ -3,10 +3,16 @@
 Base classes and shared interfaces for Lexos embedding backends.
 
 Uses Pydantic BaseModel (with `arbitrary_types_allowed=True` so instantiated models like `spacy.Language` or `torch.nn.Module` can be stored cleanly) to give you automatic type validation on initialization and method calls via `@validate_call`.
+
+Last Updated: 12 December 2026
+Last Tested: 12 December 2026
 """
 
+import json
 from abc import ABC, abstractmethod
-from typing import Literal
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
@@ -240,3 +246,113 @@ class BaseEmbedder(BaseModel, ABC):
         print(n_dims)
         columns = [f"dim_{i}" for i in range(n_dims)]
         return pd.DataFrame(vectors, index=row_labels, columns=columns)
+
+    @staticmethod
+    def _metadata_path(path: Path) -> Path:
+        """Return the sidecar metadata path for a parquet embedding file."""
+        if path.suffix:
+            return path.with_suffix(f"{path.suffix}.meta.json")
+        return path.with_suffix(".meta.json")
+
+    @staticmethod
+    def _to_json_safe(value: Any) -> Any:
+        """Convert nested values into JSON-serializable objects."""
+        if isinstance(value, dict):
+            return {k: BaseEmbedder._to_json_safe(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [BaseEmbedder._to_json_safe(v) for v in value]
+        if isinstance(value, tuple):
+            return [BaseEmbedder._to_json_safe(v) for v in value]
+        try:
+            json.dumps(value)
+            return value
+        except TypeError:
+            return str(value)
+
+    def save(
+        self,
+        vectors: np.ndarray,
+        path: str | Path,
+        labels: list[str] | None = None,
+        metadata: dict[str, Any] | None = None,
+        compression: str = "zstd",
+    ) -> None:
+        """Save embedding vectors as parquet plus a JSON sidecar manifest.
+
+        Args:
+            vectors: Embedding matrix of shape `(n_rows, n_dims)`.
+            path: Destination parquet file path.
+            labels: Optional row labels for vectors.
+            metadata: Optional user metadata merged into the sidecar JSON.
+            compression: Parquet compression codec.
+
+        Raises:
+            ValueError: If vectors are not 2D or labels length mismatches.
+        """
+        if vectors.ndim != 2:
+            raise ValueError(f"`vectors` must be 2D, got shape {vectors.shape}.")
+        if labels is not None and len(labels) != vectors.shape[0]:
+            raise ValueError(
+                f"Length of labels ({len(labels)}) must match number of vector rows "
+                f"({vectors.shape[0]})."
+            )
+
+        output_path = Path(path)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        vector_df = pd.DataFrame(
+            vectors.astype(np.float32, copy=False),
+            index=labels,
+            columns=[f"dim_{i}" for i in range(vectors.shape[1])],
+        )
+        vector_df.to_parquet(
+            output_path,
+            compression=compression,
+            index=labels is not None,
+        )
+
+        embedder_config = self._to_json_safe(self.model_dump(exclude_none=True))
+        sidecar_payload: dict[str, Any] = {
+            "saved_at_utc": datetime.now(UTC).isoformat(),
+            "backend_class": self.__class__.__name__,
+            "embedder_config": embedder_config,
+            "shape": [int(vectors.shape[0]), int(vectors.shape[1])],
+            "dtype": str(vectors.dtype),
+            "has_labels": labels is not None,
+        }
+        if metadata:
+            sidecar_payload["user_metadata"] = self._to_json_safe(metadata)
+
+        metadata_path = self._metadata_path(output_path)
+        metadata_path.write_text(
+            json.dumps(sidecar_payload, indent=2, sort_keys=True),
+            encoding="utf-8",
+        )
+
+    @staticmethod
+    def load(
+        path: str | Path,
+    ) -> tuple[np.ndarray, list[str] | None, dict[str, Any]]:
+        """Load embeddings from parquet and its JSON sidecar metadata.
+
+        Args:
+            path: Path to parquet embedding file created by `save_embeddings`.
+
+        Returns:
+            A 3-tuple of `(vectors, labels, metadata)`.
+        """
+        input_path = Path(path)
+        vector_df = pd.read_parquet(input_path)
+        vectors = vector_df.to_numpy(dtype=np.float32, copy=False)
+
+        metadata_path = BaseEmbedder._metadata_path(input_path)
+        metadata: dict[str, Any] = {}
+        if metadata_path.exists():
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+
+        has_labels = metadata.get("has_labels")
+        if has_labels is None:
+            has_labels = not isinstance(vector_df.index, pd.RangeIndex)
+
+        labels = vector_df.index.astype(str).tolist() if has_labels else None
+        return vectors, labels, metadata

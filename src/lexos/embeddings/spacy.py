@@ -3,6 +3,9 @@
 spaCy embedding backend for Lexos.
 
 Pydantic's `model_post_init` handles loading the spaCy model when a string name is passed and emits a warning if static word vectors are missing.
+
+Last Updated: 12 December 2026
+Last Tested: 12 December 2026
 """
 
 import warnings

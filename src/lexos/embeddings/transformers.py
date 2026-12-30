@@ -3,6 +3,9 @@
 Hugging Face Transformers and PyTorch embedding backend for Lexos.
 
 Heavy imports (`torch` and `transformers`) remain isolated inside `model_post_init` and private attributes (`_torch`, `_tokenizer`, `_model`) so Pydantic schema generation and serialization remain fast and dependency-safe.
+
+Last Updated: 12 December 2026
+Last Tested: 12 December 2026
 """
 
 from typing import Any, Literal

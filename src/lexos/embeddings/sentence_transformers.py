@@ -1,6 +1,9 @@
 """sentence_transformers.py.
 
 Wraps Sentence Transformers (`SentenceTransformer.encode`), supporting prompt prefixes (essential for modern asymmetric models like `intfloat/e5-*` or `BAAI/bge-*`) and native batching.
+
+Last Updated: 12 December 2026
+Last Tested: 12 December 2026
 """
 
 from typing import Any

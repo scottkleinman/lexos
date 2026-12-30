@@ -3,6 +3,9 @@
 Ollama embedding backend for Lexos.
 
 Uses the official ollama Python client (`ollama.Client.embed`), which supports batched `input` lists natively and lets users connect to either a local Ollama instance (`http://localhost:11434`) or a remote server on their lab network.
+
+Last Updated: 12 December 2026
+Last Tested: 12 December 2026
 """
 
 from typing import Any

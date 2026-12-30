@@ -77,9 +77,14 @@ embeddings-hf = [
     "torch>=2.1.0",
     "transformers>=4.40.0",
 ]
+# Embedding training workflows (datasets + accelerator runtime)
+embeddings-training = [
+    "datasets>=5.2.0",
+    "accelerate>=1.16.0",
+]
 # Convenience meta-extra installing all embedding backends
 embeddings-all = [
-    "lexos[embeddings-onnx,embeddings-ollama,embeddings-st,embeddings-hf]",
+    "lexos[embeddings-onnx,embeddings-ollama,embeddings-st,embeddings-hf,embeddings-training]",
 ]
 
 [project.scripts]

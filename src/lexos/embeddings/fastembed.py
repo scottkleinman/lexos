@@ -1,6 +1,9 @@
 """fastembed.py.
 
 Wraps Qdrant's FastEmbed (TextEmbedding), which runs quantized ONNX models on CPU without requiring PyTorch. Note that `TextEmbedding.embed()` returns a generator of 1D arrays, which this backend consumes cleanly into a 2D float32 matrix.
+
+Last Updated: 12 December 2026
+Last Tested: 12 December 2026
 """
 
 from typing import Any
