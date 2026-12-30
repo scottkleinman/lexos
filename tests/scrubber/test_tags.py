@@ -367,13 +367,13 @@ class TestExtractElement:
 
     def test_extract_tei_body_with_doctype_falls_back_to_html_parser(self):
         """Ensures TEI/XML documents with a DOCTYPE still extract the body element."""
-        xml = '''<!DOCTYPE TEI.2 PUBLIC "-//TEI P4//DTD Main DTD Driver File//EN" "http://www.tei-c.org/Guidelines/DTD/tei2.dtd" [
+        xml = """<!DOCTYPE TEI.2 PUBLIC "-//TEI P4//DTD Main DTD Driver File//EN" "http://www.tei-c.org/Guidelines/DTD/tei2.dtd" [
 <!ENTITY % TEI.XML "INCLUDE">
 ]>
 <TEI.2>
   <teiHeader><fileDesc><titleStmt><title>Test</title></titleStmt></fileDesc></teiHeader>
   <text><body><div><p>Keep me</p></div></body></text>
-</TEI.2>'''
+</TEI.2>"""
         processed = extract_element(xml, "body", mode="xml")
         assert "Keep me" in processed
         assert "<body" in processed.lower()
