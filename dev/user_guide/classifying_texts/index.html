@@ -17,6 +17,10 @@
       
       
       
+        <link rel="prev" href="../structural_stylometry/">
+      
+      
+        <link rel="next" href="../topic_modeling/mallet/">
       
       
         
@@ -27,7 +31,7 @@
     
     
       
-        <title>Classifying Texts - Lexos Documentation</title>
+        <title>Classification - Lexos Documentation</title>
       
     
     
@@ -134,7 +138,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Classifying Texts
+              Classification
             
           </span>
         </div>
@@ -303,6 +307,8 @@
       
   
   
+    
+  
   
   
     
@@ -332,15 +338,17 @@
       
         
       
+        
+      
     
     
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -368,7 +376,7 @@
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
             <label class="md-nav__title" for="__nav_3">
               <span class="md-nav__icon md-icon"></span>
               
@@ -1531,6 +1539,274 @@
                   
   
   
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Classification
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Classification
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#classifier-constructor-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>Classifier</code> Constructor Options
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-spacy-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The SpaCy Backend
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The SpaCy Backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spacy-textcategorizer-architectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SpaCy <code>TextCategorizer</code> Architectures
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SpaCy TextCategorizer Architectures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bag-of-words-bow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bag of Words (<code>"bow"</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convolutional-neural-network-cnn" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convolutional Neural Network (<code>"cnn"</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ensemble-ensemble" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ensemble (<code>"ensemble"</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-label-classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Multi-Label Classification
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspecting-raw-scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inspecting Raw Scores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-scikit-learn-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The scikit-learn Backend
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The scikit-learn Backend">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#weighting-through-a-dtm-vs-a-scikit-learn-vectorizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Weighting Through a DTM vs a scikit-learn Vectorizer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#single-and-multi-label-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Single- and Multi-Label Training
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-a-specialized-estimator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using a Specialized Estimator
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-common-estimators-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the Common Estimators Do
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-multi-label-wrappers-advanced-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Custom Multi-label Wrappers (Advanced Usage)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-mlp-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The MLP Backend
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-and-loading-trained-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving and Loading Trained Models
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
   
   
     
@@ -1548,10 +1824,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
         
           
-          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
             
   
   
@@ -1569,8 +1845,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_10">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1669,7 +1945,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1690,15 +1966,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_3_12" id="__nav_3_12_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_3_11">
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_12">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -5931,6 +6207,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="SpaCy TextCategorizer Architectures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bag-of-words-bow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bag of Words (<code>"bow"</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convolutional-neural-network-cnn" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convolutional Neural Network (<code>"cnn"</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ensemble-ensemble" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ensemble (<code>"ensemble"</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -6006,6 +6321,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#what-the-common-estimators-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the Common Estimators Do
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#custom-multi-label-wrappers-advanced-usage" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -6018,6 +6344,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-mlp-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The MLP Backend
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -6050,6 +6387,79 @@
   
 
 
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
               
               <article class="md-content__inner md-typeset">
                 <a id="__skip" tabindex="-1"></a>
@@ -6060,13 +6470,14 @@
   
 
 
-<h1 id="classifying-texts">Classifying Texts<a class="headerlink" href="#classifying-texts" title="Permanent link">&para;</a></h1>
-<p>The Lexos <code>classification</code> module provides a public <code>Classifier</code> API for accessing more complex backend logic. The <code>Classifier</code> takes input data, labels, and a classification pipeline. The pipeline implements different classification strategies with settings specific to each backend. Lexos ships with two built-in pipelines: <code>SpaCyTextCategorizerPipeline</code> wraps spaCy's text categorizer and <code>SklearnClassifierPipeline</code> wraps scikit-learn's classification models.</p>
+<h1 id="classification">Classification<a class="headerlink" href="#classification" title="Permanent link">&para;</a></h1>
+<p>Text classification is the process of assigning categories, called <strong>labels</strong>, to texts based on patterns learned from examples. Labels might identify authors, genres, time periods, topics, or attitudes. You begin with texts whose labels are already known, use them to train a model, and then ask the model to predict labels for new or uncertain texts. A prediction should be treated as evidence to interpret alongside close reading and historical context, not as proof of the category.</p>
+<p>The Lexos <code>classification</code> module implements some of the more complex backend logic by exposing a public <code>Classifier</code> API. The <code>Classifier</code> takes input data, labels, and a classification pipeline. The pipeline implements different classification strategies with settings specific to each backend. Lexos ships with three built-in pipelines: <code>SpaCyTextCategorizerPipeline</code> wraps spaCy's text categorizer, <code>SklearnClassifierPipeline</code> wraps scikit-learn's classification models, and <code>MLPClassifierPipeline</code> provides a multilayer perceptron.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A third pipeline <code>MLPClassifierPipeline</code> wraps a multi-layer perceptron classifier. It is currently in an experimental phase, but it is available for use.</p>
+<p>The <code>MLPClassifierPipeline</code> is currently experimental.</p>
 </div>
-<p>Typically, you will begin your classification workflow by configuring a pipeline and creating a <code>Classifier</code> instance. Here is an example usage:</p>
+<p>Typically, you will begin your classification workflow by configuring a pipeline using it to create a <code>Classifier</code> instance. Here is an example usage:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">Classifier</span><span class="p">,</span> <span class="n">SpaCyTextCategorizerPipeline</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Configure a spaCy TextCategorizer Pipeline with options</span>
@@ -6087,32 +6498,44 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">split</span> <span class="o">=</span> <span class="n">classifier</span><span class="o">.</span><span class="n">train_test_split</span><span class="p">(</span><span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 </span></code></pre></div>
 <p>The <code>test_size</code> parameter specifies the proportion of the dataset to include in the test split, and <code>random_state</code> ensures reproducibility of the split. In the example above, we set <code>test_size</code> to <code>0.2</code>, meaning 20% of the data will be used for testing. If we need to reproduce the exact split, we should use the same <code>random_state</code> value.</p>
-<p>Now we will train ("fit") the model using the training data and then make predictions on the test data.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a># Train the model
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>classifier.fit(
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    data=split[&quot;train&quot;][&quot;data&quot;],
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    labels=split[&quot;train&quot;][&quot;labels&quot;],
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>)
+<p>Finally, you will train ("fit") the model using the training data and then make predictions on the test data.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Train the model</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">data</span><span class="o">=</span><span class="n">split</span><span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">],</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">labels</span><span class="o">=</span><span class="n">split</span><span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">][</span><span class="s2">&quot;labels&quot;</span><span class="p">],</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a># Predict labels for the test data
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>predictions = classifier.predict(split[&quot;test&quot;][&quot;data&quot;])
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Predict labels for the test data</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">predictions</span> <span class="o">=</span> <span class="n">classifier</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">split</span><span class="p">[</span><span class="s2">&quot;test&quot;</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">])</span>
 </span></code></pre></div>
 <p>The example above assumes that there is one label per document. Multiple label classification is also supported and will be discussed below.</p>
 <p>Each document's active categories are converted internally to the spaCy <code>cats</code> score map where every positive label is set to <code>1.0</code> and all others remain <code>0.0</code>. Predicted categories are passed back to the pipeline. This allows you to pass a new text to that pipeline's model to see the predicted categories for that text:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">doc</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="s2">&quot;Some text from outside the training data.&quot;</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">cats</span><span class="p">)</span>
 </span></code></pre></div>
 <hr />
 <h2 id="classifier-constructor-options"><code>Classifier</code> Constructor Options<a class="headerlink" href="#classifier-constructor-options" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>data</code>: Normally a list of text strings or spaCy <code>Docs</code>, but a list containing a list of tokens or a Lexos <code>DTM</code> object can also be used.</li>
+<li><code>data</code>: Normally a list of text strings or spaCy <code>Docs</code>, but a list containing a list of tokens or a Lexos <code>DTM</code>-like object can also be used.</li>
 <li><code>labels</code>: For single-label classification (one label per document), a list of strings. For multiple labels per document, the input should be a list of lists with one list per document.</li>
-<li><code>pipeline</code>: An instance of <code>BaseClassificationPipeline</code>. Lexos ships with one of two possibilities: <code>SpaCyTextCategorizerPipeline</code> or <code>SklearnClassifierPipeline</code>.</li>
+<li><code>pipeline</code>: An instance of <code>BaseClassificationPipeline</code>. Lexos ships with <code>SpaCyTextCategorizerPipeline</code>, <code>SklearnClassifierPipeline</code>, and <code>MLPClassifierPipeline</code>.</li>
 </ul>
 <p>By default, when <code>data</code> contains spaCy <code>Doc</code> objects or a Lexos <code>DTM</code>, the classifier preserves the document's tokenization. Otherwise, the text will be tokenized on the fly using the logic defined in the pipeline. Pipeline objects can be instantiated without configuration, but their settings can also be configured, as discussed below.</p>
-<h2 id="the-spacy-backend">The SpaCy Backend<a class="headerlink" href="#the-spacy-backend" title="Permanent link">&para;</a></h2>
-<p>The spaCy backend is invoked by supplying an instance <code>SpaCyTextCategorizerPipeline</code>. It has the following configuration settings:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can pass vectors from the Lexos <code>embedding</code> module as the input data. Just observe the following guidelines:</p>
 <ul>
-<li><code>language</code>: If the model is not already available, spaCy will create a blank language object for that setting. This mainly determines which tokenizer and language pipeline are used for text preprocessing if the data is supplied as a wrong string. The default language is English ("en").</li>
+<li>The embedding matrix must have shape <code>(n_documents, n_dimensions)</code>.</li>
+<li>The easiest input format is a <code>numpy.ndarray</code>. If your vectors are in a pandas DataFrame, it is a good idea to convert it with <code>df.to_numpy()</code> before passing it through <code>Classifier</code>.</li>
+<li>spaCy classification pipelines expect raw text/<code>Doc</code> data, so use a <code>scikit-learn</code> pipeline for precomputed embeddings.</li>
+</ul>
+</div>
+<h2 id="the-spacy-backend">The SpaCy Backend<a class="headerlink" href="#the-spacy-backend" title="Permanent link">&para;</a></h2>
+<p>The spaCy backend is invoked by supplying a <code>SpaCyTextCategorizerPipeline</code> instance. This pipeline trains spaCy's <a href="https://spacy.io/api/textcategorizer" target="_blank"><code>TextCategorizer</code></a> component on raw text or spaCy <code>Doc</code> objects. It preserves spaCy's tokenization when <code>Doc</code> objects are supplied, can handle either one label or several labels per text, and returns confidence scores for the categories it has learned.</p>
+<p>The spaCy backend is a good fit when its language-processing workflow is already part of your project or when you want to work directly with spaCy <code>Doc</code> objects. This generally the case when using Lexos. It also provide access to spaCy's various built-in architectures for comparing a simple word-pattern model with more expressive neural text models.</p>
+<p>It has the following configuration settings:</p>
+<ul>
+<li><code>language</code>: If the model is not already available, spaCy will create a blank language object for that setting. This mainly determines which tokenizer and language pipeline are used for text preprocessing if the data is supplied as raw strings. The default language is English (<code>"en"</code>).</li>
 <li><code>nlp</code>: This setting allows you to pass a specific spaCy language model like "en_core_web_sm". Note that you must first load the model with something like <code>nlp = spacy.load("en_core_web_sm")</code>, then specify it with <code>SpaCyTextCategorizerPipeline(nlp=nlp)</code>. If omitted, the class creates a blank spaCy model for the selected language.</li>
 <li><code>exclusive_classes</code>: Controls whether a document is treated as single-label or multi-label. If set to <code>True</code> (the default), the spaCy component uses the single-label <code>textcat</code> pipeline. If set to <code>False</code>, it uses the multi-label <code>textcat_multilabel</code> pipeline. In normal use, Lexos automatically switches to multi-label mode when the labels are supplied as a list of lists, so you usually do not need to set this manually.</li>
 <li><code>score_ranking</code>: Controls how output labels are ranked for multi-label predictions. Use <code>"document"</code> (default) to rank labels within each document, or <code>"global"</code> to rank from the overall score distribution across the full batch.</li>
@@ -6126,7 +6549,15 @@
 <li><code>"cnn"</code> — convolutional text categorizer using spaCy's CNN reduce configuration</li>
 <li><code>"ensemble"</code> — spaCy's ensemble-style text categorizer configuration</li>
 </ul>
-<p>SpaCy’s ensemble-style text categorizer is a stacked ensemble model architecture which combines the other two types. It performs well over different data lengths and is good for short texts. <code>"bow"</code> is the simplest and most interpretable choice for small Lexos experiments and teaching examples. <code>"cnn"</code> and <code>"ensemble"</code> are useful when you want a more expressive model, but they often require more memory and longer training time.</p>
+<h4 id="bag-of-words-bow">Bag of Words (<code>"bow"</code>)<a class="headerlink" href="#bag-of-words-bow" title="Permanent link">&para;</a></h4>
+<p>The bag-of-words categorizer represents a text through word and n-gram counts. It does not preserve sentence structure or word order beyond the chosen n-gram pattern.</p>
+<p>Choose <code>"bow"</code> for a simple baseline, a small teaching corpus, or an experiment where recurring vocabulary is expected to distinguish the categories. It is usually easier to interpret and less computationally demanding than the neural alternatives.</p>
+<h4 id="convolutional-neural-network-cnn">Convolutional Neural Network (<code>"cnn"</code>)<a class="headerlink" href="#convolutional-neural-network-cnn" title="Permanent link">&para;</a></h4>
+<p>The convolutional categorizer uses token and sequence representations to learn patterns over local stretches of text before producing category scores.</p>
+<p>Choose <code>"cnn"</code> when useful signals may depend on combinations or sequences of words rather than isolated vocabulary alone. It can capture more expressive patterns, but it generally requires more data, memory, and training time.</p>
+<h4 id="ensemble-ensemble">Ensemble (<code>"ensemble"</code>)<a class="headerlink" href="#ensemble-ensemble" title="Permanent link">&para;</a></h4>
+<p>The ensemble combines bag-of-words and neural sequence models so that the final categorizer can draw on both vocabulary patterns and contextual patterns.</p>
+<p>Choose <code>"ensemble"</code> when you want spaCy to combine the strengths of simple and neural approaches, especially when your corpus contains texts of varied lengths. It is a flexible general-purpose option, but it is also the most computationally demanding of the three preset architectures.</p>
 <p>Lexos uses preset configurations when setting up the classification architecture, but you can modify them by passing a custom spaCy architecture dictionary. The dictionary is validated and merged with Lexos defaults such as <code>exclusive_classes</code> and <code>no_output_layer</code> if they are not already supplied. Here is an example:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">custom_pipeline</span> <span class="o">=</span> <span class="n">SpaCyTextCategorizerPipeline</span><span class="p">(</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">exclusive_classes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
@@ -6161,6 +6592,7 @@
 <h3 id="inspecting-raw-scores">Inspecting Raw Scores<a class="headerlink" href="#inspecting-raw-scores" title="Permanent link">&para;</a></h3>
 <p>The public classifier API exposes <code>predict_scores()</code> so you can inspect the underlying confidence values before the final label selection step. Scores are ranked according to the configured <code>score_ranking</code> mode, and the returned labels reflect the selected top-scoring categories for each document.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">classifier</span><span class="o">.</span><span class="n">predict_scores</span><span class="p">(</span><span class="n">texts</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
 </span></code></pre></div>
 <p>This is especially helpful for multi-label tasks when you want to see which labels are strongly activated for a document and how the rank order is decided.</p>
 <div class="admonition note">
@@ -6168,12 +6600,14 @@
 <p>The <code>score_ranking</code> parameter determines how the predicted labels are ordered for multi-label classification tasks.
 - <code>"document"</code>: Ranks labels within each document based on their confidence scores. This is the default behavior.
 - <code>"global"</code>: Ranks labels according to their scores across the entire batch of predictions.</p>
-<p>Document ranking is the default and generally aligns better with human intuition for multi-label classification tasks. Each document gets its own top labels, so it preserves the document-specifi signal and avoids corpus-wide bias from dominaing a single document's prediction.</p>
+<p>Document ranking is the default and generally aligns better with human intuition for multi-label classification tasks. Each document gets its own top labels, preserving its document-specific signal and avoiding corpus-wide bias from dominating a single document's prediction.</p>
 <p>Global ranking, on the other hand, can be useful for understanding label importance across the entire dataset. It favors labels that are consistently strong across the dataset and is useful when you want corpus-level priors to dominate. However, it can sometimes suppress labels that are important for individual documents, thereby obscuring document-specific nuances.</p>
 </div>
 <hr />
 <h2 id="the-scikit-learn-backend">The scikit-learn Backend<a class="headerlink" href="#the-scikit-learn-backend" title="Permanent link">&para;</a></h2>
-<p>Lexos also includes a <code>SklearnClassifierPipeline</code>, which allows you to use scikit-learn vectorizers and estimators for textual classification. It has the following configuration settings:</p>
+<p>Lexos also includes a <code>SklearnClassifierPipeline</code>, which allows you to use scikit-learn's vectorizers and estimators for textual classification. By default, the pipeline converts raw text into TF-IDF word features and fits a logistic regression model. It can also accept an existing Lexos <code>DTM</code>, a matrix of document embeddings, or a custom scikit-learn vectorizer and estimator.</p>
+<p>Choose scikit-learn when you want a conventional, reproducible text-classification workflow with extensive control over feature construction and the classifier itself. It is a good fit for comparing models, inspecting weighting choices, using precomputed features, or applying a well-understood statistical baseline to a corpus.</p>
+<p>The scikit-learn backend has the following configuration settings:</p>
 <ul>
 <li><code>vectorizer</code>: Optional text vectorizer to transform raw text before fitting. The default <code>TfidfVectorizer</code> is not mandatory: users can pass a custom scikit-learn <code>vectorizer</code>, or provide a precomputed Lexos <code>DTM</code> whose weighting has already been configured (that will override the default).</li>
 <li><code>estimator</code>: Underlying scikit-learn estimator (for example <code>RandomForestClassifier</code> or <code>LinearSVC</code>).</li>
@@ -6188,16 +6622,17 @@
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">classifier</span> <span class="o">=</span> <span class="n">Classifier</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">=</span><span class="n">pipeline</span><span class="p">)</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">predictions</span> <span class="o">=</span> <span class="n">classifier</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">texts</span><span class="p">)</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Technical Note</p>
-<p>Internally, <code>SklearnClassifierPipeline</code> performs single-label tasks using <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html#tfidfvectorizer" target="_blank"><code>TfidfVectorizer</code></a> for feature extraction and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" target="_blank"><code>LogisticRegression</code></a> for classification. However, <code>TfidfVectorizer</code> can be overridden by configuring a different vectorizer or passing the data as a Lexos <code>DTM</code>. Multi-label taks use <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MultiLabelBinarizer.html" target="_blank"><code>MultiLabelBinarizer</code></a> to encode the labels and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html" target="_blank"><code>OneVsRestClassifier</code></a> (with a default <code>LogisticRegression</code> base estimator) for classification.</p>
+<p>Internally, <code>SklearnClassifierPipeline</code> performs single-label tasks using <a href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html#tfidfvectorizer" target="_blank"><code>TfidfVectorizer</code></a> for feature extraction and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" target="_blank"><code>LogisticRegression</code></a> for classification. However, <code>TfidfVectorizer</code> can be overridden by configuring a different vectorizer or passing the data as a Lexos <code>DTM</code>. Multi-label tasks use <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MultiLabelBinarizer.html" target="_blank"><code>MultiLabelBinarizer</code></a> to encode the labels and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html" target="_blank"><code>OneVsRestClassifier</code></a> (with a default <code>LogisticRegression</code> base estimator) for classification.</p>
 </div>
 <h3 id="weighting-through-a-dtm-vs-a-scikit-learn-vectorizer">Weighting Through a DTM vs a scikit-learn Vectorizer<a class="headerlink" href="#weighting-through-a-dtm-vs-a-scikit-learn-vectorizer" title="Permanent link">&para;</a></h3>
-<p>A Lexos <code>DTM</code> can also be used to control the feature weighting before the classifier is called. When you build a <code>DTM</code> with parameters such as <code>tf_type</code>, <code>idf_type</code>, <code>dl_type</code>, or <code>norm</code>, you are choosing the upstream weighting scheme in advance. If you then pass the fitted DTM to <code>Classifier</code> without setting a <code>vectorizer</code> in <code>SklearnClassifierPipeline</code>, the pipeline will consume the already weighted matrix directly and not apply a new scikit-learn vectorizer at prediction time.</p>
+<p>A Lexos <code>DTM</code> (or pretrained embedding) can also be used to control the feature weighting <em>before</em> the classifier is called. When you build a <code>DTM</code> with parameters such as <code>tf_type</code>, <code>idf_type</code>, <code>dl_type</code>, or <code>norm</code>, you are choosing the upstream weighting scheme in advance. If you then pass a fitted <code>DTM</code> to <code>Classifier</code> without setting a <code>vectorizer</code> in <code>SklearnClassifierPipeline</code>, the pipeline will consume the already weighted matrix directly and not apply a new scikit-learn vectorizer at prediction time.</p>
 <p>This is functionally similar to setting a custom scikit-learn vectorizer on the pipeline, but the weighting is fixed earlier in the <code>DTM</code>-building step rather than inside the classifier itself. In other words: a <code>DTM</code> gives you a way to bake the normalization policy into the feature matrix, while a custom scikit-learn <code>vectorizer</code> lets you choose the tokenization and weighting policy inside the classifier backend.</p>
 <div class="admonition note">
-<p class="admonition-title">Tokenization and Doc Preservation</p>
+<p class="admonition-title">Tokenization and <code>Doc</code> Preservation</p>
 </div>
 <p>If the input data consists of spaCy <code>Doc</code> objects, or a Lexos <code>DTM</code> carrying spaCy docs, the scikit-learn backend preserves the original spaCy tokenization by default. However, if a scikit-learn vectorizer is configured explicitly, the text is passed to that vectorizer and the tokenization policy is effectively overridden by the scikit-learn pipeline. You should supply a custom vectorizer only when you want to replace the spaCy-derived tokenization with a different downstream tokenization strategy.</p>
 <h3 id="single-and-multi-label-training">Single- and Multi-Label Training<a class="headerlink" href="#single-and-multi-label-training" title="Permanent link">&para;</a></h3>
@@ -6257,6 +6692,15 @@
 <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html" target="_blank"><code>OneVsRestClassifier</code></a> with LogisticRegression or LinearSVC (best choice for multi-label DH tasks such as multiple genres, themes, or subject tags per document)</li>
 </ul>
 </div>
+<h3 id="what-the-common-estimators-do">What the Common Estimators Do<a class="headerlink" href="#what-the-common-estimators-do" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Logistic regression</strong> learns a weighted combination of features for each category. Choose it as a dependable and comparatively interpretable baseline; its learned coefficients can help show which terms contribute to a prediction.</li>
+<li><strong>Linear SVM (<code>LinearSVC</code>)</strong> separates categories with a high-dimensional linear boundary. Choose it for a large corpus with many sparse term features when predictive performance is the priority.</li>
+<li><strong>Multinomial naive Bayes</strong> uses simple assumptions about word counts and category frequencies. Choose it for a fast baseline, short texts, or an exploratory project with limited computing time.</li>
+<li><strong>Complement naive Bayes</strong> adjusts naive Bayes to account better for uneven class sizes and text lengths. Choose it when common categories or long documents might dominate a regular Multinomial naive Bayes model.</li>
+<li><strong>Random forest</strong> combines many decision trees, each trained on a different sample of data or features. Choose it when experimenting with non-linear relationships or mixed numerical features, but do not assume it will outperform simpler linear models on high-dimensional TF-IDF text.</li>
+<li><strong>One-vs-rest</strong> trains a separate binary classifier for each label. Choose it when one document may receive several labels, such as genre, theme, and geographic setting.</li>
+</ul>
 <h3 id="custom-multi-label-wrappers-advanced-usage">Custom Multi-label Wrappers (Advanced Usage)<a class="headerlink" href="#custom-multi-label-wrappers-advanced-usage" title="Permanent link">&para;</a></h3>
 <p>For multi-label data, the default behavior is to build a <code>OneVsRestClassifier</code> around a logistic regression base estimator. If you want to customize that wrapper, you can pass a configured estimator with the <code>multi_label_wrapper</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
@@ -6268,44 +6712,64 @@
 </span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="p">),</span>
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="p">)</span>
 </span></code></pre></div>
+<h2 id="the-mlp-backend">The MLP Backend<a class="headerlink" href="#the-mlp-backend" title="Permanent link">&para;</a></h2>
+<p><code>MLPClassifierPipeline</code> provides an experimental multilayer perceptron classification backend built on scikit-learn's <code>MLPClassifier</code>. The pipeline accepts raw text, tokenized items, or a pandas DataFrame of precomputed features. For raw text it creates a document-term matrix, optionally includes adjacent-word bigrams, scales the features, and trains a neural network. Its <code>execute_training()</code> method can additionally calculate a holdout report, cross-validation metrics, and a final model fitted on all training texts.</p>
+<p>Choose the MLP when you want to explore a non-linear neural classifier while continuing to work with Lexos text features and scikit-learn. It can be useful for a small, controlled experiment comparing a neural method with logistic regression, SVM, or spaCy.</p>
+<p>Do not choose it solely because it is neural. The current implementation runs through scikit-learn on the CPU, and MLP models generally require more tuning and are harder to interpret than linear baselines. They can also be unstable on small humanities corpora. For an ordinary single-label project, begin with <code>SklearnClassifierPipeline</code>; move to the MLP when you have enough data to evaluate and compare it meaningfully.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPClassifierPipeline</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">MLPClassifierPipeline</span><span class="p">(</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,),</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">min_df</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">include_bigrams</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">run_holdout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">run_cv</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">cv_splits</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="p">)</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="n">results</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">execute_training</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;holdout_metrics&quot;</span><span class="p">])</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;cv_mean_metrics&quot;</span><span class="p">])</span>
+</span></code></pre></div>
 <h2 id="saving-and-loading-trained-models">Saving and Loading Trained Models<a class="headerlink" href="#saving-and-loading-trained-models" title="Permanent link">&para;</a></h2>
-<p>Both built-in backend pipelines expose <code>save()</code> and <code>load()</code> methods, so you can persist a trained classifier and reuse it later without re-fitting the model. This is useful for repeated experiments, long-running training jobs, and deployment pipelines where you want a trained model to be reusable across sessions.</p>
+<p>The built-in backend pipelines expose <code>save()</code> and <code>load()</code> methods, so you can persist a fitted classifier and reuse it later without re-fitting the model. This is useful for repeated experiments, long-running training jobs, and deployment pipelines where you want a trained model to be reusable across sessions.</p>
 <p>The <code>save()</code> and <code>load()</code> methods live on the pipeline object itself and preserve both the fitted model state and the configuration used to create it.</p>
 <div class="admonition tip">
 <p class="admonition-title">When to Save a Model</p>
 <p>Use <code>save()</code> when you want to reuse a trained model later without retraining, especially when you are working with a fixed corpus or when the model will be applied to new texts across multiple sessions. Retraining is still the right choice when your labels, training data, or pipeline configuration have changed and you want to update the model to reflect the newest source material.</p>
 </div>
 <p>Here are some examples:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpaCyTextCategorizerPipeline</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">SpaCyTextCategorizerPipeline</span><span class="p">(</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">language</span><span class="o">=</span><span class="s2">&quot;en&quot;</span><span class="p">,</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">score_ranking</span><span class="o">=</span><span class="s2">&quot;document&quot;</span><span class="p">,</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">)</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="c1"># fit the model as usual</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="n">classifier</span> <span class="o">=</span> <span class="n">Classifier</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">=</span><span class="n">pipeline</span><span class="p">)</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="n">classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="n">pipeline</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_spacy_pipeline&quot;</span><span class="p">)</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">SpaCyTextCategorizerPipeline</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_spacy_pipeline&quot;</span><span class="p">)</span>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">texts</span><span class="p">))</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpaCyTextCategorizerPipeline</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">SpaCyTextCategorizerPipeline</span><span class="p">(</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">language</span><span class="o">=</span><span class="s2">&quot;en&quot;</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">score_ranking</span><span class="o">=</span><span class="s2">&quot;document&quot;</span><span class="p">,</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">)</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="c1"># fit the model as usual</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="n">classifier</span> <span class="o">=</span> <span class="n">Classifier</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">=</span><span class="n">pipeline</span><span class="p">)</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="n">classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="n">pipeline</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_spacy_pipeline&quot;</span><span class="p">)</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">SpaCyTextCategorizerPipeline</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_spacy_pipeline&quot;</span><span class="p">)</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">texts</span><span class="p">))</span>
 </span></code></pre></div>
 <p>The same pattern works for the scikit-learn backend:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">SklearnClassifierPipeline</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">SklearnClassifierPipeline</span><span class="p">(</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">max_iter</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">score_ranking</span><span class="o">=</span><span class="s2">&quot;document&quot;</span><span class="p">,</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">)</span>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">classifier</span> <span class="o">=</span> <span class="n">Classifier</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">=</span><span class="n">pipeline</span><span class="p">)</span>
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="n">classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
-</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="n">pipeline</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_sklearn_pipeline&quot;</span><span class="p">)</span>
-</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">SklearnClassifierPipeline</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_sklearn_pipeline&quot;</span><span class="p">)</span>
-</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">texts</span><span class="p">))</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">SklearnClassifierPipeline</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">pipeline</span> <span class="o">=</span> <span class="n">SklearnClassifierPipeline</span><span class="p">(</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">max_iter</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">score_ranking</span><span class="o">=</span><span class="s2">&quot;document&quot;</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p">)</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">classifier</span> <span class="o">=</span> <span class="n">Classifier</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">pipeline</span><span class="o">=</span><span class="n">pipeline</span><span class="p">)</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">classifier</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">)</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">pipeline</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_sklearn_pipeline&quot;</span><span class="p">)</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">SklearnClassifierPipeline</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;./saved_models/my_sklearn_pipeline&quot;</span><span class="p">)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">texts</span><span class="p">))</span>
 </span></code></pre></div>
 <p>Lexos saves the backend configuration together with the trained model. For spaCy, this means the textual classification component configuration and model weights are preserved on disk. For scikit-learn, the fitted estimator, vectorizer, label encoder, and pipeline settings are serialized together. In both cases, reloading restores the same classification behavior and ranking mode without requiring the original training script.</p>
 <div class="admonition important">
@@ -6334,7 +6798,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 19:28:17 UTC">December 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 23:06:33 UTC">December 30, 2026</span>
   </span>
 
     
@@ -6369,6 +6833,44 @@
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../structural_stylometry/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Structural Stylometry">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Structural Stylometry
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../topic_modeling/mallet/" class="md-footer__link md-footer__link--next" aria-label="Next: Topic Modeling with MALLET">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Topic Modeling with MALLET
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">
