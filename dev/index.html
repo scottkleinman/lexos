@@ -330,45 +330,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Features">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#changes-in-v022" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes in v0.2.2
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changes-in-v021" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes in v0.2.1
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changes-in-v020" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes in v0.2.0
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -420,6 +381,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Citation Information
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changelog
       </span>
     </span>
   </a>
@@ -6049,6 +6021,32 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -6104,45 +6102,6 @@
       </span>
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Features">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#changes-in-v022" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes in v0.2.2
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changes-in-v021" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes in v0.2.1
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#changes-in-v020" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Changes in v0.2.0
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -6201,6 +6160,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#changelog" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changelog
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6251,29 +6221,6 @@
 <li>Generates topic models and topic model visualizations using <a href="https://github.com/mimno/Mallet" target="_blank">MALLET</a> and <a href="https://github.com/scottkleinman/dfr-browser2" target="_blank">DFR Browser 2</a>.</li>
 </ul>
 <p>And more!</p>
-<h3 id="changes-in-v022">Changes in v0.2.2<a class="headerlink" href="#changes-in-v022" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Minor bug fixes to spaCy model CLI installation.</li>
-</ul>
-<h3 id="changes-in-v021">Changes in v0.2.1<a class="headerlink" href="#changes-in-v021" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Smoother spaCy model installation process.</li>
-<li>A refactored <code>mallet</code> module now provides access to both Java and a <a href="https://github.com/mimno/RustMallet/tree/main/pyrmallet"><code>pyrmallet</code></a> backends. This allows users to install the Rust version of MALLET with <code>pip install pyrmallet</code>, rather than the more complicated procedure of installing downloading and installing MALLET and JDK.</li>
-</ul>
-<h3 id="changes-in-v020">Changes in v0.2.0<a class="headerlink" href="#changes-in-v020" title="Permanent link">&para;</a></h3>
-<ul>
-<li>Performance optimizations and bug fixes througout.</li>
-<li>A simplified public API.</li>
-<li>Better HTML and XML tag handling in Scrubber.</li>
-<li>New and improved clustering visualizations.</li>
-<li>Improved plotting functions in Bootstrap Consensus clustering.</li>
-<li>Silhouette score analysis for KMeans clustering.</li>
-<li>More advanced topic modelling features, including termite plots, customisable labels, and LLM-generated labels with local or cloud-based models.</li>
-<li>A new Classification module that performs text classification using a variety of architectures.</li>
-<li>A new Structural Stylometry module that allows you to assess the significance of punctuation and whitespace patterns in your documentation.</li>
-<li>Language model training features.</li>
-<li>Improved documentation and tutorials for new users (now in a separate <a href="https://github.com/scottkleinman/lexos-docs" target="_blank">lexos-docs</a> repository).</li>
-</ul>
 <h2 id="project-status">Project Status<a class="headerlink" href="#project-status" title="Permanent link">&para;</a></h2>
 <p>The Lexos API is currently in beta. Most of the core functionality of the Lexos web app, along with new features, has been implemented and documented. As of August 2026, the API is considered feature complete and stable for general use, but some rough edges remain. Feedback is welcome.</p>
 <p>The beta release coincides with at a time when the landscape of digital tools is rapidly evolving and AI-assisted coding is becoming more prevalent. I am waiting to see whether there is significant adoption of the Lexos library before investing more time in developing new features. If you like Lexos, you can help by requesting new features in the <a href="https://github.com/scottkleinman/uv_lexos/issues" target="_blank">GitHub issues</a> (labelled as "enhancement") or <a href="development/">contributing</a> them yourself.</p>
@@ -6285,6 +6232,8 @@
 <p>This project is licensed under the MIT License - see the <a href="https://github.com/scottkleinman/lexos/blob/main/LICENSE" target="_blank">LICENSE</a>.</p>
 <h2 id="citation-information">Citation Information<a class="headerlink" href="#citation-information" title="Permanent link">&para;</a></h2>
 <p>Kleinman, S., (2026). Lexos. v0.2.2 <a href="https://github.com/scottkleinman/lexos">https://github.com/scottkleinman/lexos</a>.</p>
+<h2 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h2>
+<p>For the version history, please see the <a href="changelog/">Changelog</a>.</p>
 
 
 
@@ -6307,7 +6256,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 10, 2026 23:48:08 UTC">September 10, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 23:23:37 UTC">December 30, 2026</span>
   </span>
 
     
