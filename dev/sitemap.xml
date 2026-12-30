@@ -13,6 +13,9 @@
         <loc>https://lexos.github.io/en/latest/api/classification/classifier/</loc>
       </url>
       <url>
+        <loc>https://lexos.github.io/en/latest/api/classification/mlp_pipeline/</loc>
+      </url>
+      <url>
         <loc>https://lexos.github.io/en/latest/api/classification/sklearn_pipeline/</loc>
       </url>
       <url>
@@ -86,6 +89,42 @@
       </url>
       <url>
         <loc>https://lexos.github.io/en/latest/api/dtm/dtm/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/base/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/fastembed/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/ollama/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/sentence_transformers/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/spacy/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/training/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/training/base/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/training/evaluation/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/training/sentence_transformers/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/training/transformers/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/api/embeddings/transformers/</loc>
       </url>
       <url>
         <loc>https://lexos.github.io/en/latest/api/exceptions/</loc>
@@ -329,6 +368,15 @@
       </url>
       <url>
         <loc>https://lexos.github.io/en/latest/user_guide/cutting_documents/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/user_guide/embeddings/embeddings/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/user_guide/embeddings/training/</loc>
+      </url>
+      <url>
+        <loc>https://lexos.github.io/en/latest/user_guide/embeddings/understanding_embeddings/</loc>
       </url>
       <url>
         <loc>https://lexos.github.io/en/latest/user_guide/filtering_documents/</loc>
