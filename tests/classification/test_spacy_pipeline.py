@@ -5,8 +5,6 @@ Coverage: 100%
 Last Updated: August 30, 2026
 """
 
-from pathlib import Path
-
 import numpy as np
 import pytest
 
@@ -14,7 +12,7 @@ from lexos.classification import Classifier, SpaCyTextCategorizerPipeline
 from lexos.classification.classifier import ClassifierData
 
 
-def test_spacy_pipeline_direct_branches() -> None:
+def test_spacy_pipeline_direct_branches(tmp_path) -> None:
     """Exercise the spaCy helper methods, validation paths, and save/load behavior."""
     pipeline = SpaCyTextCategorizerPipeline(exclusive_classes=False, architecture="bow")
     assert pipeline._resolved_pipe_name == "textcat_multilabel"
@@ -60,7 +58,7 @@ def test_spacy_pipeline_direct_branches() -> None:
     classifier = Classifier(data=text_data, labels=label_data, pipeline=fit_pipe)
     assert classifier.predict_scores(text_data)
 
-    save_path = Path("./.tmp_spacy_pipeline_coverage")
+    save_path = tmp_path / "spacy_pipeline"
     fit_pipe.save(save_path)
     restored = SpaCyTextCategorizerPipeline.load(save_path)
     assert restored.score_ranking == fit_pipe.score_ranking

@@ -29,6 +29,7 @@ corpus_metadata.json
 corpus.db
 .complexipy_cache
 reports/
+.tmp_spacy_pipeline_coverage/
 
 # Jupyter Notebook
 .ipynb_checkpoints
