@@ -1,7 +1,7 @@
 """mallet.py.
 
-Last Updated: September 8, 2026
-Last Tested: September 8, 2026
+Last Updated: December 31, 2026
+Last Tested: December 31, 2026
 
 A fork of Maria Antoniak's Little Mallet Wrapper: https://github.com/maria-antoniak/little-mallet-wrapper.
 
@@ -11,6 +11,8 @@ Here is a rough summary of the changes:
 - Formatting changes, type hinting, and Pydantic validation.
 - A more object-oriented approach to keep track of paths and other metadata so that fewer arguments need to be passed to functions.
 - Support for a fuller range of MALLET keyword arguments, including the output-state-file which is needed for generating PyLDAVis and Dfr-Browser visualizations.
+- Rich stopword handling and phrase deletion support.
+- Improved pruning functionality with combined corpus-frequency and IDF filters.
 - Option to choose between Java and Rust backends (using pyrmallet).
 - Optional progress tracking during training.
 - Topic clouds and termite plot visualisations.
@@ -18,11 +20,13 @@ Here is a rough summary of the changes:
 """
 
 import glob
+import hashlib
 import json
 import os
 import re
 import subprocess
 from collections import defaultdict
+from collections.abc import Iterable, Mapping
 from functools import cached_property
 from pathlib import Path
 from typing import Any, ClassVar, Optional
@@ -271,6 +275,7 @@ class Mallet(BaseModel):
     CANONICAL_TERM_WEIGHTS_KEY: ClassVar[str] = "path_to_term_weights"
     CANONICAL_TOPIC_KEYS_KEY: ClassVar[str] = "path_to_topic_keys"
     CANONICAL_INFERENCER_KEY: ClassVar[str] = "path_to_inferencer"
+    PREPROCESSING_METADATA_KEY: ClassVar[str] = "preprocessing"
 
     def __init__(self, **data: Any):
         """Initialize the Mallet class.
@@ -628,6 +633,334 @@ class Mallet(BaseModel):
 
         return total_tokens, vocab
 
+    @staticmethod
+    def _normalize_resource_entries(
+        values: Iterable[Any], resource_name: str
+    ) -> list[str]:
+        """Normalize resource values into sorted, non-empty, unique strings."""
+        entries: set[str] = set()
+        for value in values:
+            if isinstance(value, str):
+                entry = value.strip()
+            elif value is None:
+                continue
+            else:
+                entry = str(value).strip()
+            if not entry:
+                continue
+            if "\n" in entry or "\r" in entry:
+                raise LexosException(
+                    f"Invalid `{resource_name}` entry: expected one item per value."
+                )
+            entries.add(entry)
+        return sorted(entries)
+
+    @staticmethod
+    def _spacy_stopwords(stoplist: Any) -> list[str] | None:
+        """Extract standard stopwords from a spaCy Doc or Language."""
+        if hasattr(stoplist, "Defaults") and hasattr(stoplist.Defaults, "stop_words"):
+            return list(stoplist.Defaults.stop_words)
+        if isinstance(stoplist, Doc):
+            from spacy.util import get_lang_class
+
+            try:
+                language = get_lang_class(stoplist.lang_)
+            except ImportError as exc:
+                raise LexosException(
+                    f"spaCy language data for {stoplist.lang_!r} is unavailable."
+                ) from exc
+            return list(language.Defaults.stop_words)
+        return None
+
+    def _materialize_resource(self, entries: Iterable[Any], resource_name: str) -> Path:
+        """Write resource entries to a deterministic file under model_dir."""
+        normalized = self._normalize_resource_entries(entries, resource_name)
+        digest = hashlib.sha256("\n".join(normalized).encode("utf-8")).hexdigest()[:16]
+        target_dir = Path(self.model_dir) if self.model_dir else Path.cwd()
+        target_dir.mkdir(parents=True, exist_ok=True)
+        target = target_dir / f"{resource_name}_{digest}.txt"
+        target.write_text(
+            "".join(f"{entry}\n" for entry in normalized),
+            encoding="utf-8",
+        )
+        return target
+
+    @staticmethod
+    def _resource_hash(path: str | Path) -> str:
+        """Return the SHA-256 digest for a preprocessing resource."""
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+    def _resolve_file_resources(
+        self,
+        resources: str | Path | Iterable[str | Path] | None,
+        resource_name: str,
+    ) -> list[Path]:
+        """Validate one or more external resource paths."""
+        if resources is None:
+            return []
+        if isinstance(resources, (str, Path)):
+            values = [resources]
+        else:
+            values = list(resources)
+
+        resolved: list[Path] = []
+        for value in values:
+            path = Path(value).expanduser()
+            if not path.is_file():
+                raise LexosException(
+                    f"Invalid `{resource_name}` path: file does not exist: {path}"
+                )
+            resolved.append(path.resolve())
+        return resolved
+
+    def _resolve_stoplist(
+        self,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+    ) -> tuple[str | None, list[str]]:
+        """Resolve stoplist input and optional additions to a file plus entries."""
+        entries: list[str] = []
+        stoplist_path: str | None = None
+        if isinstance(stoplist, (str, Path)):
+            path = Path(stoplist).expanduser()
+            if not path.is_file():
+                raise LexosException(
+                    f"Invalid `stoplist` path: file does not exist: {path}"
+                )
+            stoplist_path = str(path.resolve())
+            entries.extend(
+                line.strip()
+                for line in path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            )
+        elif stoplist is not None:
+            spacy_words = self._spacy_stopwords(stoplist)
+            if spacy_words is not None:
+                entries.extend(spacy_words)
+            elif isinstance(stoplist, Iterable):
+                entries.extend(str(value) for value in stoplist)
+            else:
+                raise LexosException(
+                    "Invalid `stoplist`: expected a path, iterable, spaCy Doc, "
+                    "or spaCy Language."
+                )
+
+        if additional_stopwords:
+            if isinstance(additional_stopwords, str):
+                entries.append(additional_stopwords)
+            else:
+                entries.extend(str(value) for value in additional_stopwords)
+
+        normalized = self._normalize_resource_entries(entries, "stoplist")
+        if additional_stopwords or stoplist_path is None and stoplist is not None:
+            stoplist_path = str(
+                self._materialize_resource(normalized, "custom_stoplist")
+            )
+        return stoplist_path, normalized
+
+    def _resolve_deletion_resources(
+        self,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+    ) -> tuple[list[str], list[str]]:
+        """Resolve external deletion files and materialize in-memory phrases."""
+        paths = self._resolve_file_resources(deletion_files, "deletion_files")
+        external_phrases: list[str] = []
+        for path in paths:
+            external_phrases.extend(
+                line.strip()
+                for line in path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            )
+
+        phrase_values: list[str] = []
+        if isinstance(deletion_phrases, str):
+            phrase_values = [deletion_phrases]
+        elif deletion_phrases is not None:
+            phrase_values = list(deletion_phrases)
+
+        generated_phrases = self._normalize_resource_entries(
+            phrase_values, "deletion_phrases"
+        )
+        if generated_phrases:
+            paths.append(
+                self._materialize_resource(generated_phrases, "deletion_phrases")
+            )
+        all_phrases = self._normalize_resource_entries(
+            [*external_phrases, *generated_phrases], "deletion_phrases"
+        )
+        return [str(path) for path in paths], all_phrases
+
+    def _resolve_replacement_resources(
+        self,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
+    ) -> tuple[list[str], dict[str, str]]:
+        """Resolve replacement files and materialize in-memory phrase pairs."""
+        paths = self._resolve_file_resources(replacement_files, "replacement_files")
+        replacements = self._read_replacement_files(paths)
+        supplied = self._normalize_replacement_phrases(replacement_phrases)
+        replacements.update(supplied)
+        if supplied:
+            paths.append(self._materialize_replacements(supplied))
+        return [str(path) for path in paths], replacements
+
+    @staticmethod
+    def _replacement_from_line(
+        path: Path, line_number: int, line: str
+    ) -> tuple[str, str] | None:
+        """Parse one replacement-file line into a phrase/replacement pair."""
+        if not line.strip():
+            return None
+        fields = line.split("\t", 1)
+        phrase = fields[0].strip()
+        if not phrase:
+            raise LexosException(
+                f"Invalid replacement entry in {path} at line {line_number}; "
+                "phrase cannot be empty."
+            )
+        replacement = (
+            fields[1].strip() if len(fields) == 2 else "_".join(phrase.split())
+        )
+        return phrase, replacement
+
+    @classmethod
+    def _read_replacement_files(cls, paths: list[Path]) -> dict[str, str]:
+        """Read replacement pairs from all external replacement files."""
+        replacements: dict[str, str] = {}
+        for path in paths:
+            for line_number, line in enumerate(
+                path.read_text(encoding="utf-8").splitlines(), start=1
+            ):
+                pair = cls._replacement_from_line(path, line_number, line)
+                if pair:
+                    phrase, replacement = pair
+                    replacements[phrase] = replacement
+        return replacements
+
+    @staticmethod
+    def _coerce_replacement_pair(pair: Any) -> tuple[str, str]:
+        """Normalize one in-memory replacement entry."""
+        if isinstance(pair, Mapping):
+            if len(pair) != 1:
+                raise LexosException(
+                    "Invalid replacement mapping entry: expected one pair."
+                )
+            phrase, replacement = next(iter(pair.items()))
+        elif isinstance(pair, (list, tuple)) and len(pair) == 2:
+            phrase, replacement = pair
+        else:
+            raise LexosException(
+                "Invalid `replacement_phrases`: expected phrases or "
+                "(phrase, replacement) pairs."
+            )
+        phrase = str(phrase).strip()
+        replacement = str(replacement).strip()
+        if not phrase:
+            raise LexosException(
+                "Invalid `replacement_phrases`: phrase cannot be empty."
+            )
+        return phrase, replacement
+
+    @classmethod
+    def _normalize_replacement_phrases(cls, replacement_phrases: Any) -> dict[str, str]:
+        """Normalize mappings, phrase lists, and explicit pairs."""
+        if not replacement_phrases:
+            return {}
+        if isinstance(replacement_phrases, (str, bytes)):
+            raise LexosException(
+                "Invalid `replacement_phrases`: expected a mapping or iterable."
+            )
+        if isinstance(replacement_phrases, Mapping):
+            pairs = replacement_phrases.items()
+        else:
+            pairs = (
+                value
+                if isinstance(value, (list, tuple, Mapping))
+                else (
+                    str(value).strip(),
+                    "_".join(str(value).strip().split()),
+                )
+                for value in replacement_phrases
+            )
+        return dict(cls._coerce_replacement_pair(pair) for pair in pairs)
+
+    def _materialize_replacements(self, replacements: dict[str, str]) -> Path:
+        """Write replacement pairs to a deterministic model-local resource."""
+        entries = [
+            f"{phrase}\t{replacement}"
+            for phrase, replacement in sorted(replacements.items())
+        ]
+        return self._materialize_resource(entries, "replacement_phrases")
+
+    def _preprocessing_config(
+        self,
+        *,
+        remove_stopwords: bool | None = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
+        reuse_metadata: bool = False,
+    ) -> dict[str, Any]:
+        """Resolve import preprocessing and optionally reuse stored settings."""
+        stored = dict(self.metadata.get(self.PREPROCESSING_METADATA_KEY, {}))
+        if reuse_metadata and remove_stopwords is None:
+            remove_stopwords = stored.get("remove_stopwords", True)
+        elif remove_stopwords is None:
+            remove_stopwords = True
+
+        if reuse_metadata and stoplist is None and additional_stopwords is None:
+            stoplist_path = stored.get("stoplist_file")
+            stoplist_words = list(stored.get("stoplist_words", []))
+        else:
+            stoplist_path, stoplist_words = self._resolve_stoplist(
+                stoplist, additional_stopwords
+            )
+
+        if reuse_metadata and deletion_files is None and deletion_phrases is None:
+            deletion_paths = list(stored.get("deletion_files", []))
+            deletion_values = list(stored.get("deletion_phrases", []))
+        else:
+            deletion_paths, deletion_values = self._resolve_deletion_resources(
+                deletion_files, deletion_phrases
+            )
+
+        if reuse_metadata and replacement_files is None and replacement_phrases is None:
+            replacement_paths = list(stored.get("replacement_files", []))
+            replacement_values = dict(stored.get("replacement_phrases", {}))
+        else:
+            replacement_paths, replacement_values = self._resolve_replacement_resources(
+                replacement_files, replacement_phrases
+            )
+
+        config = {
+            "remove_stopwords": bool(remove_stopwords),
+            "stoplist_file": stoplist_path,
+            "stoplist_words": stoplist_words,
+            "deletion_files": deletion_paths,
+            "deletion_phrases": deletion_values,
+            "replacement_files": replacement_paths,
+            "replacement_phrases": replacement_values,
+        }
+        if stoplist_path and Path(stoplist_path).is_file():
+            config["stoplist_hash"] = self._resource_hash(stoplist_path)
+        elif stored.get("stoplist_hash"):
+            config["stoplist_hash"] = stored["stoplist_hash"]
+        config["deletion_file_hashes"] = {
+            path: self._resource_hash(path)
+            for path in deletion_paths
+            if Path(path).is_file()
+        }
+        config["replacement_file_hashes"] = {
+            path: self._resource_hash(path)
+            for path in replacement_paths
+            if Path(path).is_file()
+        }
+        return config
+
     def _build_import_command(
         self,
         path_to_training_data: str,
@@ -636,6 +969,9 @@ class Mallet(BaseModel):
         remove_stopwords: bool = True,
         preserve_case: bool = True,
         use_pipe_from: Optional[str] = None,
+        stoplist_file: str | Path | None = None,
+        deletion_files: Iterable[str | Path] | None = None,
+        replacement_files: Iterable[str | Path] | None = None,
     ) -> list[str]:
         """Build the MALLET import command used to format training documents.
 
@@ -662,6 +998,19 @@ class Mallet(BaseModel):
             cmd.append("--keep-sequence")
         if remove_stopwords:
             cmd.append("--remove-stopwords")
+        if stoplist_file:
+            cmd.extend(["--stoplist-file", str(stoplist_file)])
+        if deletion_files:
+            cmd.extend(
+                ["--deletion-files", ",".join(str(path) for path in deletion_files)]
+            )
+        if replacement_files:
+            cmd.extend(
+                [
+                    "--replacement-files",
+                    ",".join(str(path) for path in replacement_files),
+                ]
+            )
         if preserve_case:
             cmd.append("--preserve-case")
         if use_pipe_from:
@@ -677,6 +1026,12 @@ class Mallet(BaseModel):
         preserve_case: bool = True,
         use_pipe_from: Optional[str] = None,
         training_ids: Optional[list[int]] = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> None:
         """Import training data from a list of documents.
 
@@ -708,6 +1063,17 @@ class Mallet(BaseModel):
         )
         self.metadata["vocab_size"] = len(vocab)
 
+        preprocessing = self._preprocessing_config(
+            remove_stopwords=remove_stopwords,
+            stoplist=stoplist,
+            additional_stopwords=additional_stopwords,
+            deletion_files=deletion_files,
+            deletion_phrases=deletion_phrases,
+            replacement_files=replacement_files,
+            replacement_phrases=replacement_phrases,
+        )
+        self.metadata[self.PREPROCESSING_METADATA_KEY] = preprocessing
+
         with open(Path(self.model_dir) / "meta.json", "w") as file:
             file.write(json.dumps(self.metadata))
 
@@ -718,6 +1084,9 @@ class Mallet(BaseModel):
             remove_stopwords,
             preserve_case,
             use_pipe_from,
+            preprocessing["stoplist_file"],
+            preprocessing["deletion_files"],
+            preprocessing["replacement_files"],
         )
         msg.info(" ".join(cmd))
         subprocess.run(cmd, check=True)
@@ -732,6 +1101,12 @@ class Mallet(BaseModel):
         remove_stopwords: bool = True,
         use_pipe_from: Optional[str] = None,
         training_ids: Optional[list[int]] = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> None:
         """Convenience wrapper to import a list of documents and format them for MALLET.
 
@@ -767,6 +1142,12 @@ class Mallet(BaseModel):
             preserve_case,
             use_pipe_from,
             training_ids,
+            stoplist,
+            additional_stopwords,
+            deletion_files,
+            deletion_phrases,
+            replacement_files,
+            replacement_phrases,
         )
 
     def _setup_wordcloud(
@@ -1769,6 +2150,12 @@ class Mallet(BaseModel):
         remove_stopwords: bool = True,
         use_pipe_from: Optional[str] = None,
         training_ids: Optional[list[int]] = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> None:
         """Read training data from directories and save formatted training data file.
 
@@ -1794,6 +2181,12 @@ class Mallet(BaseModel):
             preserve_case=preserve_case,
             use_pipe_from=use_pipe_from,
             training_ids=training_ids,
+            stoplist=stoplist,
+            additional_stopwords=additional_stopwords,
+            deletion_files=deletion_files,
+            deletion_phrases=deletion_phrases,
+            replacement_files=replacement_files,
+            replacement_phrases=replacement_phrases,
         )
 
     @validate_call(config=model_config)
@@ -1805,6 +2198,12 @@ class Mallet(BaseModel):
         remove_stopwords: bool = True,
         use_pipe_from: Optional[str] = None,
         training_ids: Optional[list[int]] = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> None:
         """Read training data from docs and save formatted training data file.
 
@@ -1833,6 +2232,12 @@ class Mallet(BaseModel):
             preserve_case=preserve_case,
             use_pipe_from=use_pipe_from,
             training_ids=training_ids,
+            stoplist=stoplist,
+            additional_stopwords=additional_stopwords,
+            deletion_files=deletion_files,
+            deletion_phrases=deletion_phrases,
+            replacement_files=replacement_files,
+            replacement_phrases=replacement_phrases,
         )
 
     @validate_call(config=model_config)
@@ -1844,6 +2249,12 @@ class Mallet(BaseModel):
         remove_stopwords: bool = True,
         use_pipe_from: Optional[str] = None,
         training_ids: Optional[list[int]] = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> None:
         """Read training data from file and save formatted training data file.
 
@@ -1871,6 +2282,12 @@ class Mallet(BaseModel):
             preserve_case=preserve_case,
             use_pipe_from=use_pipe_from,
             training_ids=training_ids,
+            stoplist=stoplist,
+            additional_stopwords=additional_stopwords,
+            deletion_files=deletion_files,
+            deletion_phrases=deletion_phrases,
+            replacement_files=replacement_files,
+            replacement_phrases=replacement_phrases,
         )
 
     def _read_term_weight_rows(
@@ -2691,6 +3108,108 @@ class Mallet(BaseModel):
         if key in mapping:
             self.metadata[mapping[key]] = value
 
+    @staticmethod
+    def _validate_prune_options(
+        prune_count: int,
+        prune_document_freq: int,
+        min_idf: float,
+        max_idf: float | None,
+    ) -> None:
+        """Validate backend-neutral vocabulary pruning options."""
+        if prune_count < 0:
+            raise ValueError("prune_count must be greater than or equal to 0.")
+        if prune_document_freq < 0:
+            raise ValueError("prune_document_freq must be greater than or equal to 0.")
+        if min_idf < 0:
+            raise ValueError("min_idf must be greater than or equal to 0.")
+        if max_idf is not None and max_idf < 0:
+            raise ValueError("max_idf must be greater than or equal to 0.")
+        if max_idf is not None and min_idf > max_idf:
+            raise ValueError("min_idf cannot be greater than max_idf.")
+
+    def _build_prune_command(
+        self,
+        input_path: str | Path,
+        output_path: str | Path,
+        prune_count: int = 0,
+        prune_document_freq: int = 0,
+        min_idf: float = 0.0,
+        max_idf: float | None = None,
+    ) -> list[str]:
+        """Build a Java MALLET prune command."""
+        self._validate_prune_options(prune_count, prune_document_freq, min_idf, max_idf)
+        command = [
+            self.path_to_mallet or "mallet",
+            "prune",
+            "--input",
+            str(input_path),
+            "--output",
+            str(output_path),
+        ]
+        if prune_count:
+            command.extend(["--prune-count", str(prune_count)])
+        if prune_document_freq:
+            command.extend(["--prune-document-freq", str(prune_document_freq)])
+        if min_idf:
+            command.extend(["--min-idf", str(min_idf)])
+        if max_idf is not None:
+            command.extend(["--max-idf", str(max_idf)])
+        return command
+
+    @validate_call(config=model_config)
+    def prune(
+        self,
+        prune_count: int = 0,
+        prune_document_freq: int = 0,
+        min_idf: float = 0.0,
+        max_idf: float | None = None,
+        output_path: str | Path | None = None,
+    ) -> dict[str, Any]:
+        """Prune imported Java MALLET data and activate the pruned artifact."""
+        input_path = self.metadata.get(
+            "path_to_unpruned_formatted_training_data",
+            self.metadata.get("path_to_formatted_training_data"),
+        )
+        if not input_path:
+            raise LexosException(
+                "No imported MALLET data is available. Call import_data() first."
+            )
+
+        if output_path is None:
+            output_path = Path(self.model_dir) / "training_data_pruned.mallet"
+        else:
+            output_path = Path(output_path)
+            if len(output_path.parts) == 1:
+                output_path = Path(self.model_dir) / output_path
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        command = self._build_prune_command(
+            input_path,
+            output_path,
+            prune_count,
+            prune_document_freq,
+            min_idf,
+            max_idf,
+        )
+        msg.info(" ".join(command))
+        subprocess.run(command, check=True)
+
+        self.metadata.setdefault(
+            "path_to_unpruned_formatted_training_data", str(input_path)
+        )
+        self.metadata["path_to_formatted_training_data"] = str(output_path)
+        self.metadata["pruning"] = {
+            "prune_count": prune_count,
+            "prune_document_freq": prune_document_freq,
+            "min_idf": min_idf,
+            "max_idf": max_idf,
+            "command": command,
+            "output_path": str(output_path),
+        }
+        with open(Path(self.model_dir) / "meta.json", "w", encoding="utf-8") as fh:
+            json.dump(self.metadata, fh)
+        return dict(self.metadata["pruning"])
+
     def _build_train_command(
         self,
         num_topics: int,
@@ -2719,8 +3238,9 @@ class Mallet(BaseModel):
         Returns:
             list[str]: The full MALLET command to run.
         """
-        path_to_formatted_training_data = str(
-            Path(self.model_dir) / "training_data.mallet"
+        path_to_formatted_training_data = self.metadata.get(
+            "path_to_formatted_training_data",
+            str(Path(self.model_dir) / "training_data.mallet"),
         )
         cmd = [self.path_to_mallet or "mallet", "train-topics"]
         flags = {
@@ -2819,7 +3339,10 @@ class Mallet(BaseModel):
                 `model_dir/inferencer.mallet`.
         """
         flags = {
-            "input": str(Path(self.model_dir) / "training_data.mallet"),
+            "input": self.metadata.get(
+                "path_to_formatted_training_data",
+                str(Path(self.model_dir) / "training_data.mallet"),
+            ),
             "num-topics": num_topics,
             "num-iterations": num_iterations,
             "output-state": path_to_state
@@ -2883,6 +3406,9 @@ class Mallet(BaseModel):
         preserve_case: bool,
         remove_stopwords: bool,
         use_pipe_from: Optional[str | Path],
+        stoplist_file: str | Path | None = None,
+        deletion_files: Iterable[str | Path] | None = None,
+        replacement_files: Iterable[str | Path] | None = None,
     ) -> list[str]:
         """Construct the MALLET import-file command for inference."""
         cmd_import = [
@@ -2897,6 +3423,22 @@ class Mallet(BaseModel):
             cmd_import.append("--keep-sequence")
         if remove_stopwords:
             cmd_import.append("--remove-stopwords")
+        if stoplist_file:
+            cmd_import.extend(["--stoplist-file", str(stoplist_file)])
+        if deletion_files:
+            cmd_import.extend(
+                [
+                    "--deletion-files",
+                    ",".join(str(path) for path in deletion_files),
+                ]
+            )
+        if replacement_files:
+            cmd_import.extend(
+                [
+                    "--replacement-files",
+                    ",".join(str(path) for path in replacement_files),
+                ]
+            )
         if preserve_case:
             cmd_import.append("--preserve-case")
         if use_pipe_from:
@@ -2910,6 +3452,9 @@ class Mallet(BaseModel):
         preserve_case: bool,
         remove_stopwords: bool,
         use_pipe_from: Optional[str | Path],
+        stoplist_file: str | Path | None = None,
+        deletion_files: Iterable[str | Path] | None = None,
+        replacement_files: Iterable[str | Path] | None = None,
     ) -> str:
         """Prepare a MALLET-formatted input file for inference.
 
@@ -2935,6 +3480,9 @@ class Mallet(BaseModel):
             preserve_case,
             remove_stopwords,
             use_pipe_from,
+            stoplist_file,
+            deletion_files,
+            replacement_files,
         )
         subprocess.run(cmd_import, check=True)
         return output_file
@@ -2977,9 +3525,15 @@ class Mallet(BaseModel):
         output_path: Optional[str | Path] = None,
         keep_sequence: bool = True,
         preserve_case: bool = True,
-        remove_stopwords: bool = True,
+        remove_stopwords: bool | None = None,
         use_pipe_from: Optional[str | Path] = None,
         show: bool = False,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> list[list[float]] | None:
         """Infer topic distributions for new documents using a saved MALLET inferencer.
 
@@ -2998,12 +3552,25 @@ class Mallet(BaseModel):
         """
         if use_pipe_from:
             use_pipe_from = str(use_pipe_from)
+        preprocessing = self._preprocessing_config(
+            remove_stopwords=remove_stopwords,
+            stoplist=stoplist,
+            additional_stopwords=additional_stopwords,
+            deletion_files=deletion_files,
+            deletion_phrases=deletion_phrases,
+            replacement_files=replacement_files,
+            replacement_phrases=replacement_phrases,
+            reuse_metadata=True,
+        )
         path_to_formatted = self._prepare_inference_input(
             docs,
             keep_sequence,
             preserve_case,
-            remove_stopwords,
+            preprocessing["remove_stopwords"],
             use_pipe_from,
+            preprocessing["stoplist_file"],
+            preprocessing["deletion_files"],
+            preprocessing["replacement_files"],
         )
 
         path_to_inferencer, output_path = self._resolve_inference_paths(

@@ -1,8 +1,7 @@
 """Tests for the PyRMallet backend.
 
-Coverage: 99%. Missing: 226, 303, 494
-
-Last Updated: December 30, 2026
+Coverage: 100%
+Last Updated: December 31, 2026
 """
 
 import json
@@ -193,6 +192,17 @@ def test_pyrmallet_validation_and_empty_file_output(tmp_model_dir, monkeypatch):
     assert empty_path.read_text() == "#doc\tlabel\n"
 
 
+def test_pyrmallet_build_lda_rejects_missing_dependency(tmp_model_dir, monkeypatch):
+    """Raise a clear error when the PyRMallet runtime is unavailable."""
+    import lexos.topic_modeling.mallet.pyrmallet as pyrmallet_mod
+
+    monkeypatch.setattr(pyrmallet_mod, "LatentDirichletAllocation", FakeLDA)
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    monkeypatch.setattr(pyrmallet_mod, "LatentDirichletAllocation", None)
+    with pytest.raises(LexosException, match="not installed"):
+        model._build_lda(2, 5, False, True, 10)
+
+
 def test_pyrmallet_stopword_and_fit_fallback_branches(tmp_model_dir, monkeypatch):
     """Exercise the stopword fallback and verbose training helper branches."""
     import lexos.topic_modeling.mallet.pyrmallet as pyrmallet_mod
@@ -232,6 +242,228 @@ def test_pyrmallet_stopword_and_fit_fallback_branches(tmp_model_dir, monkeypatch
     assert fitted is not None
 
 
+def test_pyrmallet_custom_stoplists_and_deletion_preprocessing(
+    tmp_model_dir, monkeypatch
+):
+    """Apply custom stopwords and phrase deletion in the Python backend."""
+    import lexos.topic_modeling.mallet.pyrmallet as pyrmallet_mod
+
+    captured = {}
+
+    class RecordingLDA(FakeLDA):
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+            super().__init__(**kwargs)
+
+    monkeypatch.setattr(pyrmallet_mod, "LatentDirichletAllocation", RecordingLDA)
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(
+        ["United Kingdom history"],
+        remove_stopwords=False,
+        stoplist=["the", "of"],
+        deletion_phrases=["United Kingdom"],
+    )
+    model.train(num_topics=2, num_iterations=5, verbose=False)
+
+    assert captured["stopwords"] == ["of", "the"]
+    assert model._remove_deletion_phrases(
+        ["United Kingdom and history"], ["United Kingdom"]
+    ) == ["and history"]
+
+
+def test_pyrmallet_infer_reuses_preprocessing_metadata(tmp_model_dir, monkeypatch):
+    """Reuse imported stoplist and phrase deletion settings for inference."""
+    import lexos.topic_modeling.mallet.pyrmallet as pyrmallet_mod
+
+    created = []
+
+    class RecordingLDA(FakeLDA):
+        def __init__(self, **kwargs):
+            created.append((kwargs, self))
+            super().__init__(**kwargs)
+
+        def transform(self, docs):
+            self.inference_docs = docs
+            return super().transform(docs)
+
+    monkeypatch.setattr(pyrmallet_mod, "LatentDirichletAllocation", RecordingLDA)
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(
+        ["United Kingdom history"],
+        remove_stopwords=False,
+        stoplist=["the"],
+        deletion_phrases=["United Kingdom"],
+    )
+    model.train(num_topics=2, num_iterations=5, verbose=False)
+    model.infer(["United Kingdom history"])
+
+    inference_kwargs, inference_model = created[-1]
+    assert inference_kwargs["stopwords"] == ["the"]
+    assert inference_model.inference_docs == ["history"]
+
+
+def test_pyrmallet_replaces_phrases_during_training_and_inference(
+    tmp_model_dir, monkeypatch
+):
+    """Apply replacement pairs to PyRMallet training and inference texts."""
+    import lexos.topic_modeling.mallet.pyrmallet as pyrmallet_mod
+
+    created = []
+
+    class RecordingLDA(FakeLDA):
+        def __init__(self, **kwargs):
+            self.inference_docs = []
+            created.append(self)
+            super().__init__(**kwargs)
+
+        def fit(self, docs):
+            self.training_docs = docs
+            return super().fit(docs)
+
+        def transform(self, docs):
+            self.inference_docs = docs
+            return super().transform(docs)
+
+    monkeypatch.setattr(pyrmallet_mod, "LatentDirichletAllocation", RecordingLDA)
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(
+        ["United Kingdom history"],
+        replacement_phrases={"United Kingdom": "uk"},
+    )
+    model.train(num_topics=2, num_iterations=5, verbose=False)
+    model.infer(["United Kingdom poetry"])
+
+    assert created[0].training_docs == ["uk history"]
+    assert created[-1].inference_docs == ["uk poetry"]
+
+
+def test_pyrmallet_prune_rewrites_corpus_and_activates_vocabulary(
+    tmp_model_dir, monkeypatch
+):
+    """Prune PyRMallet text and retain the active vocabulary for training."""
+    import lexos.topic_modeling.mallet.pyrmallet as pyrmallet_mod
+
+    created = []
+
+    class RecordingLDA(FakeLDA):
+        def __init__(self, **kwargs):
+            created.append(self)
+            super().__init__(**kwargs)
+
+        def fit(self, docs):
+            self.training_docs = docs
+            return super().fit(docs)
+
+    monkeypatch.setattr(pyrmallet_mod, "LatentDirichletAllocation", RecordingLDA)
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(
+        [
+            "common rare history",
+            "common history",
+            "common poetry",
+        ],
+        remove_stopwords=False,
+    )
+    result = model.prune(prune_count=1, prune_document_freq=2)
+
+    assert result["retained_vocabulary"] == ["common"]
+    assert result["removed_vocabulary"] == ["history", "poetry", "rare"]
+    assert result["vocab_size_before"] == 4
+    assert result["vocab_size_after"] == 1
+    pruned = Path(result["output_path"])
+    assert pruned.read_text().splitlines() == [
+        "0\tno_label\tcommon",
+        "1\tno_label\tcommon",
+        "2\tno_label\tcommon",
+    ]
+    assert model.metadata["path_to_training_data"] == str(pruned)
+
+    model.train(num_topics=2, num_iterations=5, verbose=False)
+    assert created[0].training_docs == ["common", "common", "common"]
+
+
+def test_pyrmallet_prune_applies_combined_idf_filters(tmp_model_dir):
+    """Retain only terms satisfying both corpus-frequency and IDF bounds."""
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(
+        ["common middle rare", "common middle", "common"],
+        remove_stopwords=False,
+    )
+    result = model.prune(min_idf=0.2, max_idf=1.0)
+    assert result["retained_vocabulary"] == ["middle"]
+
+
+def test_pyrmallet_prune_preserves_empty_documents(tmp_model_dir):
+    """Preserve row IDs and labels when pruning removes every token."""
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(["rare"], remove_stopwords=False)
+    result = model.prune(prune_count=1)
+    assert Path(result["output_path"]).read_text() == "0\tno_label\t\n"
+
+
+def test_pyrmallet_prune_supports_non_tab_inputs_and_relative_output(
+    tmp_model_dir,
+):
+    """Normalize one/two-column rows and resolve a simple output filename."""
+    source = tmp_model_dir / "loose.txt"
+    source.write_text(
+        "\nalpha beta\ncustom-label\tgamma delta\n",
+        encoding="utf-8",
+    )
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.metadata["path_to_training_data"] = str(source)
+    result = model.prune(output_path="pruned.txt")
+    assert result["output_path"] == str(tmp_model_dir / "pruned.txt")
+    assert Path(result["output_path"]).read_text().splitlines() == [
+        "0\tno_label\talpha beta",
+        "1\tcustom-label\tgamma delta",
+    ]
+
+
+def test_pyrmallet_prune_requires_imported_data(tmp_model_dir):
+    """Require an imported raw training file before pruning."""
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    with pytest.raises(LexosException, match="import_data"):
+        model.prune()
+
+
+def test_pyrmallet_prune_reuses_original_for_repeated_calls(tmp_model_dir):
+    """Recompute repeated pruning from the original imported corpus."""
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(
+        ["alpha beta", "alpha gamma"],
+        remove_stopwords=False,
+    )
+    first = model.prune(prune_count=1)
+    second = model.prune(prune_count=0)
+    assert first["retained_vocabulary"] == ["alpha"]
+    assert second["retained_vocabulary"] == ["alpha", "beta", "gamma"]
+
+
+def test_pyrmallet_inference_filters_to_pruned_vocabulary(tmp_model_dir, monkeypatch):
+    """Filter inference text through the stored pruned vocabulary allowlist."""
+    import lexos.topic_modeling.mallet.pyrmallet as pyrmallet_mod
+
+    created = []
+
+    class RecordingLDA(FakeLDA):
+        def __init__(self, **kwargs):
+            created.append(self)
+            super().__init__(**kwargs)
+
+        def transform(self, docs):
+            self.inference_docs = docs
+            return super().transform(docs)
+
+    monkeypatch.setattr(pyrmallet_mod, "LatentDirichletAllocation", RecordingLDA)
+    model = PyRMallet(model_dir=str(tmp_model_dir))
+    model.import_data(["alpha alpha", "beta"], remove_stopwords=False)
+    model.prune(prune_count=1)
+    model.train(num_topics=2, num_iterations=5, verbose=False)
+    model.infer(["alpha beta oov"])
+    assert created[-1].inference_docs == ["alpha"]
+
+
 def test_pyrmallet_model_array_normalization_and_padding(tmp_model_dir):
     """Exercise the feature-name fallback and array resizing/padding branches."""
     model = PyRMallet(model_dir=str(tmp_model_dir))
@@ -249,6 +481,18 @@ def test_pyrmallet_model_array_normalization_and_padding(tmp_model_dir):
     assert len(doc_topic) == 2
     assert topic_word.shape == (2, 4)
     assert feature_names == ["alpha", "beta", "delta", "gamma"]
+
+    class EmptyFeatureLDA:
+        components_ = np.ones((1, 2), dtype=float)
+        feature_names_in_ = np.array([], dtype=object)
+
+    _, empty_components, fallback_names = model._normalize_model_arrays(
+        EmptyFeatureLDA(),
+        [],
+        1,
+    )
+    assert empty_components.shape == (1, 2)
+    assert fallback_names == ["token_0", "token_1"]
 
 
 def test_pyrmallet_training_inference_and_metadata_validation_branches(
@@ -280,6 +524,8 @@ def test_pyrmallet_training_inference_and_metadata_validation_branches(
         model.import_data(True)
     with pytest.raises(LexosException):
         model.import_data(["alpha", 1])
+    with pytest.raises(LexosException):
+        model._convert_docs_to_training_list(["alpha", 1])
 
     bare = PyRMallet()
     with pytest.raises(LexosException):

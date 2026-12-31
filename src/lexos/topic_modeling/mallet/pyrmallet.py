@@ -4,18 +4,22 @@ A PyRMallet-backed implementation of the topic-modeling API used by Lexos.
 This class mirrors the public API contract of the Java MALLET-backed `Mallet`
 class while delegating training to the `pyrmallet` package when available.
 
-Last Updated: September 8, 2026
-Last Tested: September 8, 2026
+Last Updated: December 31, 2026
+Last Tested: December 31, 2026
 """
 
 from __future__ import annotations
 
 import json
+import math
+import re
+from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, ClassVar, Optional
 
 import numpy as np
-from pydantic import ConfigDict, Field, model_validator
+from pydantic import ConfigDict, Field, model_validator, validate_call
 from tqdm.auto import tqdm
 from wasabi import msg
 
@@ -173,7 +177,9 @@ class PyRMallet(Mallet):
         return arr.tolist()
 
     @staticmethod
-    def _compatibility_stopwords(remove_stopwords: bool) -> list[str] | None:
+    def _compatibility_stopwords(
+        remove_stopwords: bool, custom_stopwords: Iterable[str] | None = None
+    ) -> list[str] | None:
         """Translate Lexos stopword behavior into the PyRMallet stopwords parameter.
 
         Args:
@@ -182,16 +188,96 @@ class PyRMallet(Mallet):
         Returns:
             A list of stopwords if `remove_stopwords` is True, otherwise None.
         """
+        stopwords: set[str] = set()
+        custom = {
+            str(word).strip() for word in (custom_stopwords or []) if str(word).strip()
+        }
         if not remove_stopwords:
-            return None
+            return sorted(custom) if custom else None
         # Use the standard English stopword list shipped by the runtime as the
         # closest compatibility default for the MALLET `--remove-stopwords` flag.
         try:
             from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
-            return sorted(ENGLISH_STOP_WORDS)
+            stopwords.update(ENGLISH_STOP_WORDS)
         except Exception:
-            return []
+            pass
+        stopwords.update(custom)
+        return sorted(stopwords)
+
+    @staticmethod
+    def _remove_deletion_phrases(
+        texts: Iterable[str], deletion_phrases: Iterable[str] | None
+    ) -> list[str]:
+        """Remove configured phrases case-insensitively from PyRMallet texts."""
+        phrases = sorted(
+            {phrase.strip() for phrase in (deletion_phrases or []) if phrase.strip()},
+            key=len,
+            reverse=True,
+        )
+        if not phrases:
+            return list(texts)
+        pattern = re.compile(
+            r"\b(?:" + "|".join(re.escape(phrase) for phrase in phrases) + r")\b",
+            flags=re.IGNORECASE,
+        )
+        return [re.sub(r"\s+", " ", pattern.sub(" ", text)).strip() for text in texts]
+
+    @staticmethod
+    def _replace_phrases(
+        texts: Iterable[str], replacements: dict[str, str] | None
+    ) -> list[str]:
+        """Replace configured phrases case-insensitively in PyRMallet texts."""
+        replacements = replacements or {}
+        if not replacements:
+            return list(texts)
+
+        lowered = {source.lower(): target for source, target in replacements.items()}
+        pattern = re.compile(
+            r"\b(?:"
+            + "|".join(
+                re.escape(source)
+                for source in sorted(replacements, key=len, reverse=True)
+            )
+            + r")\b",
+            flags=re.IGNORECASE,
+        )
+        return [
+            pattern.sub(lambda match: lowered[match.group(0).lower()], text)
+            for text in texts
+        ]
+
+    @staticmethod
+    def _filter_to_vocabulary(
+        texts: Iterable[str], retained_vocabulary: Iterable[str] | None
+    ) -> list[str]:
+        """Keep only tokens in a stored pruned-vocabulary allowlist."""
+        if retained_vocabulary is None:
+            return list(texts)
+        retained = set(retained_vocabulary)
+        return [
+            " ".join(token for token in text.split() if token in retained)
+            for text in texts
+        ]
+
+    def _preprocess_documents_for_prune(self, texts: list[str]) -> list[list[str]]:
+        """Apply stored preprocessing and return token lists for pruning."""
+        preprocessing = dict(self.metadata.get(self.PREPROCESSING_METADATA_KEY, {}))
+        deletion_phrases = preprocessing.get("deletion_phrases")
+        replacement_phrases = preprocessing.get("replacement_phrases")
+        texts = self._remove_deletion_phrases(texts, deletion_phrases)
+        texts = self._replace_phrases(texts, replacement_phrases)
+        stopwords = set(
+            self._compatibility_stopwords(
+                preprocessing.get("remove_stopwords", True),
+                preprocessing.get("stoplist_words"),
+            )
+            or []
+        )
+        return [
+            [token.lower() for token in text.split() if token.lower() not in stopwords]
+            for text in texts
+        ]
 
     @staticmethod
     def _compatibility_vocab_filters() -> dict[str, Any]:
@@ -209,6 +295,7 @@ class PyRMallet(Mallet):
         verbose: bool,
         remove_stopwords: bool,
         optimize_interval: Optional[int],
+        custom_stopwords: Iterable[str] | None = None,
     ) -> Any:
         """Create the underlying PyRMallet LDA instance with compatibility defaults.
 
@@ -225,7 +312,7 @@ class PyRMallet(Mallet):
         if LatentDirichletAllocation is None:
             raise LexosException("PyRMallet is not installed.")
 
-        stopwords = self._compatibility_stopwords(remove_stopwords)
+        stopwords = self._compatibility_stopwords(remove_stopwords, custom_stopwords)
         vocab_filters = self._compatibility_vocab_filters()
         return LatentDirichletAllocation(
             n_components=num_topics,
@@ -368,6 +455,10 @@ class PyRMallet(Mallet):
         verbose: bool,
         remove_stopwords: bool = True,
         optimize_interval: Optional[int] = 10,
+        custom_stopwords: Iterable[str] | None = None,
+        deletion_phrases: Iterable[str] | None = None,
+        replacement_phrases: dict[str, str] | None = None,
+        retained_vocabulary: Iterable[str] | None = None,
     ) -> None:
         """Train a model with PyRMallet and write MALLET-compatible outputs.
 
@@ -385,7 +476,11 @@ class PyRMallet(Mallet):
             verbose=verbose,
             remove_stopwords=remove_stopwords,
             optimize_interval=optimize_interval,
+            custom_stopwords=custom_stopwords,
         )
+        training_data = self._remove_deletion_phrases(training_data, deletion_phrases)
+        training_data = self._replace_phrases(training_data, replacement_phrases)
+        training_data = self._filter_to_vocabulary(training_data, retained_vocabulary)
         lda = self._fit_lda(lda, training_data, num_iterations, verbose)
 
         doc_topic, topic_word, feature_names = self._normalize_model_arrays(
@@ -433,6 +528,12 @@ class PyRMallet(Mallet):
         preserve_case: bool = True,
         use_pipe_from: Optional[str] = None,
         training_ids: Optional[list[int]] = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> None:
         """Mirror the training-data import contract used by the Java MALLET backend.
 
@@ -466,8 +567,110 @@ class PyRMallet(Mallet):
             else 0
         )
 
+        preprocessing = self._preprocessing_config(
+            remove_stopwords=remove_stopwords,
+            stoplist=stoplist,
+            additional_stopwords=additional_stopwords,
+            deletion_files=deletion_files,
+            deletion_phrases=deletion_phrases,
+            replacement_files=replacement_files,
+            replacement_phrases=replacement_phrases,
+        )
+        self.metadata[self.PREPROCESSING_METADATA_KEY] = preprocessing
+
         with open(Path(self.model_dir) / "meta.json", "w") as fh:
             fh.write(json.dumps(self.metadata))
+
+    @validate_call
+    def prune(
+        self,
+        prune_count: int = 0,
+        prune_document_freq: int = 0,
+        min_idf: float = 0.0,
+        max_idf: float | None = None,
+        output_path: str | Path | None = None,
+    ) -> dict[str, Any]:
+        """Prune imported PyRMallet text and activate a retained vocabulary."""
+        self._validate_prune_options(prune_count, prune_document_freq, min_idf, max_idf)
+        original_path = self.metadata.get(
+            "path_to_unpruned_training_data",
+            self.metadata.get("path_to_training_data"),
+        )
+        if not original_path:
+            raise LexosException(
+                "No imported PyRMallet data is available. Call import_data() first."
+            )
+
+        rows: list[tuple[str, str, str]] = []
+        documents: list[str] = []
+        with open(original_path, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                parts = line.rstrip("\n").split("\t", 2)
+                if len(parts) == 1:
+                    parts = [str(len(rows)), "no_label", parts[0]]
+                elif len(parts) == 2:
+                    parts = [str(len(rows)), *parts]
+                rows.append((parts[0], parts[1], parts[2]))
+                documents.append(parts[2])
+
+        tokenized = self._preprocess_documents_for_prune(documents)
+        document_count = len(tokenized)
+        term_counts: Counter[str] = Counter()
+        document_frequency: Counter[str] = Counter()
+        for tokens in tokenized:
+            term_counts.update(tokens)
+            document_frequency.update(set(tokens))
+
+        retained = sorted(
+            term
+            for term, count in term_counts.items()
+            if count > prune_count
+            and document_frequency[term] > prune_document_freq
+            and math.log(document_count / document_frequency[term]) >= min_idf
+            and (
+                max_idf is None
+                or math.log(document_count / document_frequency[term]) <= max_idf
+            )
+        )
+        retained_set = set(retained)
+        pruned_documents = [
+            " ".join(token for token in tokens if token in retained_set)
+            for tokens in tokenized
+        ]
+
+        if output_path is None:
+            output_path = Path(self.model_dir) / "training_data_pruned.txt"
+        else:
+            output_path = Path(output_path)
+            if len(output_path.parts) == 1:
+                output_path = Path(self.model_dir) / output_path
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(output_path, "w", encoding="utf-8") as fh:
+            for (doc_id, label, _), text in zip(rows, pruned_documents):
+                fh.write(f"{doc_id}\t{label}\t{text}\n")
+
+        self.metadata.setdefault(
+            "path_to_unpruned_training_data",
+            str(original_path),
+        )
+        self.metadata["path_to_training_data"] = str(output_path)
+        self.metadata["pruning"] = {
+            "prune_count": prune_count,
+            "prune_document_freq": prune_document_freq,
+            "min_idf": min_idf,
+            "max_idf": max_idf,
+            "output_path": str(output_path),
+            "retained_vocabulary": retained,
+            "removed_vocabulary": sorted(set(term_counts) - retained_set),
+            "vocab_size_before": len(term_counts),
+            "vocab_size_after": len(retained),
+            "document_count": document_count,
+        }
+        with open(Path(self.model_dir) / "meta.json", "w", encoding="utf-8") as fh:
+            json.dump(self.metadata, fh)
+        return dict(self.metadata["pruning"])
 
     @staticmethod
     def _convert_docs_to_training_list(docs: list[str] | Path | str) -> list[str]:
@@ -505,6 +708,12 @@ class PyRMallet(Mallet):
         remove_stopwords: bool = True,
         use_pipe_from: Optional[str] = None,
         training_ids: Optional[list[int]] = None,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> None:
         """Import data for training with the PyRMallet backend.
 
@@ -539,6 +748,12 @@ class PyRMallet(Mallet):
             preserve_case,
             use_pipe_from,
             training_ids,
+            stoplist,
+            additional_stopwords,
+            deletion_files,
+            deletion_phrases,
+            replacement_files,
+            replacement_phrases,
         )
 
     def train(
@@ -600,8 +815,22 @@ class PyRMallet(Mallet):
             num_topics=num_topics,
             num_iterations=num_iterations or 100,
             verbose=bool(verbose),
-            remove_stopwords=True,
+            remove_stopwords=self.metadata.get(self.PREPROCESSING_METADATA_KEY, {}).get(
+                "remove_stopwords", True
+            ),
             optimize_interval=optimize_interval,
+            custom_stopwords=self.metadata.get(self.PREPROCESSING_METADATA_KEY, {}).get(
+                "stoplist_words"
+            ),
+            deletion_phrases=self.metadata.get(self.PREPROCESSING_METADATA_KEY, {}).get(
+                "deletion_phrases"
+            ),
+            replacement_phrases=self.metadata.get(
+                self.PREPROCESSING_METADATA_KEY, {}
+            ).get("replacement_phrases"),
+            retained_vocabulary=self.metadata.get("pruning", {}).get(
+                "retained_vocabulary"
+            ),
         )
 
         self.metadata["training_command"] = [
@@ -631,9 +860,15 @@ class PyRMallet(Mallet):
         output_path: Optional[str | Path] = None,
         keep_sequence: bool = True,
         preserve_case: bool = True,
-        remove_stopwords: bool = True,
+        remove_stopwords: bool | None = None,
         use_pipe_from: Optional[str | Path] = None,
         show: bool = False,
+        stoplist: Any = None,
+        additional_stopwords: Iterable[str] | None = None,
+        deletion_files: str | Path | Iterable[str | Path] | None = None,
+        deletion_phrases: str | Iterable[str] | None = None,
+        replacement_files: str | Path | Iterable[str | Path] | None = None,
+        replacement_phrases: Any = None,
     ) -> list[list[float]] | None:
         """Infer topic distributions for docs using the PyRMallet backend.
 
@@ -655,7 +890,19 @@ class PyRMallet(Mallet):
                 "No inferencer has been set. Provide `path_to_inferencer` or set it in metadata when training."
             )
 
-        stopwords = self._compatibility_stopwords(remove_stopwords)
+        preprocessing = self._preprocessing_config(
+            remove_stopwords=remove_stopwords,
+            stoplist=stoplist,
+            additional_stopwords=additional_stopwords,
+            deletion_files=deletion_files,
+            deletion_phrases=deletion_phrases,
+            replacement_files=replacement_files,
+            replacement_phrases=replacement_phrases,
+            reuse_metadata=True,
+        )
+        stopwords = self._compatibility_stopwords(
+            preprocessing["remove_stopwords"], preprocessing["stoplist_words"]
+        )
         vocab_filters = self._compatibility_vocab_filters()
         inference_iterations = int(self.metadata.get("n_inference_iter", 50))
         lda = LatentDirichletAllocation(
@@ -666,6 +913,16 @@ class PyRMallet(Mallet):
             n_inference_iter=inference_iterations,
         )
         lda.fit(self.metadata.get("training_data", docs_list))
+        docs_list = self._remove_deletion_phrases(
+            docs_list, preprocessing["deletion_phrases"]
+        )
+        docs_list = self._replace_phrases(
+            docs_list, preprocessing["replacement_phrases"]
+        )
+        docs_list = self._filter_to_vocabulary(
+            docs_list,
+            self.metadata.get("pruning", {}).get("retained_vocabulary"),
+        )
         distributions = self._as_float_list(lda.transform(docs_list))
 
         if output_path is None:

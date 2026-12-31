@@ -1,13 +1,18 @@
 """test_mallet.py.
 
-Coverage: 99%. Missing: 252, 967, 1269, 1447, 1526, 1989, 2589, 2599-2600, 2748
+Coverage: 100%
 
-Last Updated: September 8, 2026
+Last Updated: December 31, 2026
 """
 
 import subprocess
 import textwrap
+from pathlib import Path
 from unittest.mock import MagicMock, patch
+
+import matplotlib
+
+matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -45,6 +50,14 @@ def no_system_calls(monkeypatch):
     # Also patch Popen if _track_progress is used
     monkeypatch.setattr(subprocess, "Popen", MagicMock())
     yield
+
+
+@pytest.fixture(autouse=True)
+def close_plot_windows(monkeypatch):
+    """Prevent interactive plot displays and close all figures after each test."""
+    monkeypatch.setattr(plt, "show", lambda *args, **kwargs: None)
+    yield
+    plt.close("all")
 
 
 def test_read_file_rejects_bool():
@@ -97,6 +110,342 @@ def test_mallet_import_data_and_metadata(tmp_model_dir):
     assert "path_to_training_data" in m.metadata
     assert "path_to_formatted_training_data" in m.metadata
     assert m.metadata["num_docs"] == 2
+
+
+@pytest.mark.parametrize(
+    ("remove_stopwords", "stoplist_file", "expected_flags"),
+    [
+        (False, None, []),
+        (False, "custom.txt", ["--stoplist-file", "custom.txt"]),
+        (
+            True,
+            "custom.txt",
+            ["--remove-stopwords", "--stoplist-file", "custom.txt"],
+        ),
+    ],
+)
+def test_build_import_command_stoplist_combinations(
+    tmp_model_dir, remove_stopwords, stoplist_file, expected_flags
+):
+    """Build independent internal and custom stoplist command combinations."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    command = model._build_import_command(
+        "input.txt",
+        "output.mallet",
+        remove_stopwords=remove_stopwords,
+        stoplist_file=stoplist_file,
+    )
+    for flag in ("--remove-stopwords", "--stoplist-file"):
+        assert (flag in command) is (flag in expected_flags)
+    if stoplist_file:
+        assert command[command.index("--stoplist-file") + 1] == stoplist_file
+
+
+def test_import_data_materializes_stoplist_and_deletion_phrases(
+    tmp_model_dir, monkeypatch
+):
+    """Materialize in-memory resources and add both deletion flags."""
+    commands = []
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda command, **kwargs: commands.append(command) or MagicMock(returncode=0),
+    )
+    model = Mallet(model_dir=str(tmp_model_dir))
+    model.import_data(
+        ["United Kingdom history"],
+        remove_stopwords=False,
+        stoplist=["the", "and", "the"],
+        additional_stopwords=["of"],
+        deletion_phrases=["United Kingdom", "United States"],
+    )
+
+    command = commands[-1]
+    stoplist_path = Path(command[command.index("--stoplist-file") + 1])
+    deletion_paths = command[command.index("--deletion-files") + 1].split(",")
+    assert stoplist_path.read_text().splitlines() == ["and", "of", "the"]
+    assert "--remove-stopwords" not in command
+    assert Path(deletion_paths[0]).read_text().splitlines() == [
+        "United Kingdom",
+        "United States",
+    ]
+    assert model.metadata[model.PREPROCESSING_METADATA_KEY]["stoplist_file"]
+    assert model.metadata[model.PREPROCESSING_METADATA_KEY]["stoplist_hash"]
+    assert model.metadata[model.PREPROCESSING_METADATA_KEY]["deletion_file_hashes"]
+
+
+def test_multiple_deletion_files_are_comma_joined(tmp_model_dir):
+    """Pass multiple external deletion files in MALLET's list format."""
+    first = tmp_model_dir / "phrases-a.txt"
+    second = tmp_model_dir / "phrases-b.txt"
+    first.write_text("United Kingdom\n", encoding="utf-8")
+    second.write_text("United States\n", encoding="utf-8")
+    model = Mallet(model_dir=str(tmp_model_dir))
+    paths, phrases = model._resolve_deletion_resources([first, second])
+    command = model._build_import_command(
+        "input.txt",
+        "output.mallet",
+        deletion_files=paths,
+    )
+    assert command[command.index("--deletion-files") + 1] == f"{first},{second}"
+    assert phrases == ["United Kingdom", "United States"]
+
+
+def test_replacement_phrases_are_materialized_and_added_to_command(
+    tmp_model_dir,
+):
+    """Materialize replacement pairs for Java MALLET's replacement-files flag."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    paths, replacements = model._resolve_replacement_resources(
+        replacement_phrases={
+            "United Kingdom": "uk",
+            "United States": "usa",
+        }
+    )
+    command = model._build_import_command(
+        "input.txt",
+        "output.mallet",
+        replacement_files=paths,
+    )
+    replacement_path = Path(command[command.index("--replacement-files") + 1])
+    assert replacement_path.read_text().splitlines() == [
+        "United Kingdom\tuk",
+        "United States\tusa",
+    ]
+    assert replacements == {
+        "United Kingdom": "uk",
+        "United States": "usa",
+    }
+
+
+def test_replacement_phrase_list_uses_underscore_form(tmp_model_dir):
+    """Create underscore replacements for a list of phrase strings."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    paths, replacements = model._resolve_replacement_resources(
+        replacement_phrases=["United Kingdom", "United States"]
+    )
+    assert replacements == {
+        "United Kingdom": "United_Kingdom",
+        "United States": "United_States",
+    }
+    assert Path(paths[0]).read_text().splitlines() == [
+        "United Kingdom\tUnited_Kingdom",
+        "United States\tUnited_States",
+    ]
+
+
+def test_replacement_helpers_parse_file_and_memory_inputs(tmp_model_dir):
+    """Exercise extracted file-line and in-memory normalization helpers."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    path = tmp_model_dir / "replacements.txt"
+    path.write_text("\nUnited Kingdom\tuk\nUnited States\n", encoding="utf-8")
+
+    assert model._replacement_from_line(path, 1, "\n") is None
+    assert model._read_replacement_files([path]) == {
+        "United Kingdom": "uk",
+        "United States": "United_States",
+    }
+    assert model._coerce_replacement_pair(("source", "target")) == (
+        "source",
+        "target",
+    )
+    assert model._coerce_replacement_pair({"source": "target"}) == (
+        "source",
+        "target",
+    )
+    assert model._normalize_replacement_phrases(
+        ["United Kingdom", ("New York", "nyc")]
+    ) == {
+        "United Kingdom": "United_Kingdom",
+        "New York": "nyc",
+    }
+    generated = model._materialize_replacements({"New York": "nyc"})
+    assert generated.read_text().strip() == "New York\tnyc"
+
+
+def test_resource_normalization_covers_nonstring_and_empty_values(tmp_model_dir):
+    """Normalize None/non-string entries and reject embedded line breaks."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    assert model._normalize_resource_entries(
+        [None, "", 42, " phrase "], "resource"
+    ) == ["42", "phrase"]
+    with pytest.raises(LexosException, match="one item per value"):
+        model._normalize_resource_entries(["two\nlines"], "resource")
+
+
+def test_spacy_stoplist_handles_unavailable_language(monkeypatch, tmp_model_dir):
+    """Convert spaCy language lookup failures into a Lexos error."""
+    import spacy
+
+    model = Mallet(model_dir=str(tmp_model_dir))
+    doc = spacy.blank("en")("text")
+    monkeypatch.setattr(
+        "spacy.util.get_lang_class",
+        MagicMock(side_effect=ImportError("missing language")),
+    )
+    with pytest.raises(LexosException, match="language data"):
+        model._spacy_stopwords(doc)
+
+
+def test_multiple_replacement_files_are_comma_joined(tmp_model_dir):
+    """Pass multiple external replacement files in MALLET list format."""
+    first = tmp_model_dir / "replacements-a.txt"
+    second = tmp_model_dir / "replacements-b.txt"
+    first.write_text("United Kingdom\tuk\n", encoding="utf-8")
+    second.write_text("United States\tusa\n", encoding="utf-8")
+    model = Mallet(model_dir=str(tmp_model_dir))
+    paths, replacements = model._resolve_replacement_resources([first, second])
+    assert replacements == {
+        "United Kingdom": "uk",
+        "United States": "usa",
+    }
+    command = model._build_import_command(
+        "input.txt",
+        "output.mallet",
+        replacement_files=paths,
+    )
+    assert command[command.index("--replacement-files") + 1] == f"{first},{second}"
+
+
+def test_replacement_file_without_tabs_uses_underscore_form(tmp_model_dir):
+    """Treat replacement-file rows without tabs as automatic underscore pairs."""
+    replacement_file = tmp_model_dir / "replacements.txt"
+    replacement_file.write_text("United Kingdom\nUnited States\n", encoding="utf-8")
+    model = Mallet(model_dir=str(tmp_model_dir))
+    paths, replacements = model._resolve_replacement_resources(replacement_file)
+    assert paths == [str(replacement_file.resolve())]
+    assert replacements == {
+        "United Kingdom": "United_Kingdom",
+        "United States": "United_States",
+    }
+
+
+def test_spacy_language_and_doc_stoplists_support_extra_words(tmp_model_dir):
+    """Extract spaCy defaults and merge user-provided stopwords."""
+    import spacy
+
+    nlp = spacy.blank("en")
+    nlp.Defaults.stop_words.add("bespoke")
+    model = Mallet(model_dir=str(tmp_model_dir))
+
+    language_path, language_words = model._resolve_stoplist(nlp, ["bespoke", "archive"])
+    doc_path, doc_words = model._resolve_stoplist(nlp("A history archive"))
+
+    assert Path(language_path).is_file()
+    assert {"bespoke", "archive"} <= set(language_words)
+    assert doc_path and doc_words
+
+
+def test_stoplist_and_deletion_resources_validate_paths(tmp_model_dir):
+    """Reject missing external stoplist and deletion-file paths."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    with pytest.raises(LexosException, match="stoplist"):
+        model._resolve_stoplist(tmp_model_dir / "missing-stoplist.txt")
+    with pytest.raises(LexosException, match="deletion_files"):
+        model._resolve_deletion_resources([tmp_model_dir / "missing-deletions.txt"])
+    with pytest.raises(LexosException, match="replacement_files"):
+        model._resolve_replacement_resources(
+            [tmp_model_dir / "missing-replacements.txt"]
+        )
+
+
+def test_replacement_resources_validate_entries(tmp_model_dir):
+    """Reject malformed in-memory replacement entries."""
+    malformed = tmp_model_dir / "malformed.txt"
+    malformed.write_text("\tmissing phrase\n", encoding="utf-8")
+    model = Mallet(model_dir=str(tmp_model_dir))
+    with pytest.raises(LexosException, match="phrase cannot be empty"):
+        model._resolve_replacement_resources(malformed)
+    with pytest.raises(LexosException, match="pairs"):
+        model._resolve_replacement_resources(replacement_phrases=[("invalid",)])
+    with pytest.raises(LexosException, match="one pair"):
+        model._normalize_replacement_phrases([{"a": "b", "c": "d"}])
+    with pytest.raises(LexosException, match="expected a mapping or iterable"):
+        model._normalize_replacement_phrases("single phrase")
+    with pytest.raises(LexosException, match="phrase cannot be empty"):
+        model._coerce_replacement_pair(("", "replacement"))
+
+
+def test_resolve_preprocessing_reuses_stored_values_and_skips_missing_hashes(
+    tmp_model_dir,
+):
+    """Reuse stored preprocessing values while only hashing existing files."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    model.metadata[model.PREPROCESSING_METADATA_KEY] = {
+        "remove_stopwords": False,
+        "stoplist_file": "missing.txt",
+        "stoplist_words": ["the"],
+        "stoplist_hash": "stored-hash",
+        "deletion_files": ["missing-deletion.txt"],
+        "deletion_phrases": ["United States"],
+        "replacement_files": ["missing-replacement.txt"],
+        "replacement_phrases": {"United Kingdom": "uk"},
+    }
+    config = model._preprocessing_config(reuse_metadata=True)
+    assert config["stoplist_words"] == ["the"]
+    assert config["stoplist_hash"] == "stored-hash"
+    assert config["deletion_file_hashes"] == {}
+    assert config["replacement_file_hashes"] == {}
+
+
+def test_inference_reuses_training_preprocessing(tmp_model_dir, monkeypatch):
+    """Reuse training stoplist and deletion paths during inference import."""
+    commands = []
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda command, **kwargs: commands.append(command) or MagicMock(returncode=0),
+    )
+    model = Mallet(model_dir=str(tmp_model_dir))
+    model.metadata[model.CANONICAL_INFERENCER_KEY] = str(
+        tmp_model_dir / "inferencer.mallet"
+    )
+    model.metadata[model.PREPROCESSING_METADATA_KEY] = {
+        "remove_stopwords": False,
+        "stoplist_file": "stored-stopwords.txt",
+        "stoplist_words": ["the"],
+        "deletion_files": ["stored-deletions.txt"],
+        "deletion_phrases": ["United Kingdom"],
+        "replacement_files": ["stored-replacements.txt"],
+        "replacement_phrases": {"United States": "usa"},
+    }
+    output = tmp_model_dir / "topics.txt"
+    output.write_text("0\td0\t0.5\t0.5\n", encoding="utf-8")
+
+    model.infer(["A history"], output_path=output)
+    import_command = next(command for command in commands if "import-file" in command)
+    assert import_command[import_command.index("--stoplist-file") + 1] == (
+        "stored-stopwords.txt"
+    )
+    assert import_command[import_command.index("--deletion-files") + 1] == (
+        "stored-deletions.txt"
+    )
+    assert import_command[import_command.index("--replacement-files") + 1] == (
+        "stored-replacements.txt"
+    )
+    assert "--remove-stopwords" not in import_command
+
+
+def test_stoplist_resolution_accepts_paths_and_string_additions(tmp_model_dir):
+    """Resolve external stoplist words and string-only additions."""
+    stoplist = tmp_model_dir / "stop.txt"
+    stoplist.write_text("the\nand\n", encoding="utf-8")
+    model = Mallet(model_dir=str(tmp_model_dir))
+    path, words = model._resolve_stoplist(stoplist, "bespoke")
+    assert Path(path).is_file()
+    assert words == ["and", "bespoke", "the"]
+    with pytest.raises(LexosException, match="expected a path"):
+        model._resolve_stoplist(object())
+
+
+def test_deletion_phrase_string_is_materialized(tmp_model_dir):
+    """Treat a string deletion phrase as one resource item."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    paths, phrases = model._resolve_deletion_resources(
+        deletion_phrases="United Kingdom"
+    )
+    assert phrases == ["United Kingdom"]
+    assert Path(paths[0]).read_text().strip() == "United Kingdom"
 
 
 def test_set_metadata(tmp_model_dir):
@@ -845,6 +1194,119 @@ def test_import_data_defaults_to_model_dir(tmp_model_dir):
     m.import_data(training_data)
     assert "path_to_training_data" in m.metadata
     assert m.metadata["path_to_training_data"].endswith("training_data.txt")
+
+
+def test_java_mallet_prune_builds_command_and_activates_output(
+    tmp_model_dir, monkeypatch
+):
+    """Prune Java MALLET instance data and point training at the new artifact."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    source = tmp_model_dir / "training_data.mallet"
+    source.write_text("instance data", encoding="utf-8")
+    model.metadata["path_to_formatted_training_data"] = str(source)
+    calls = []
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda command, **kwargs: calls.append(command) or MagicMock(returncode=0),
+    )
+
+    result = model.prune(
+        prune_count=2,
+        prune_document_freq=1,
+        min_idf=0.5,
+        max_idf=4.0,
+    )
+    output = tmp_model_dir / "training_data_pruned.mallet"
+    command = calls[-1]
+
+    assert command == [
+        model.path_to_mallet,
+        "prune",
+        "--input",
+        str(source),
+        "--output",
+        str(output),
+        "--prune-count",
+        "2",
+        "--prune-document-freq",
+        "1",
+        "--min-idf",
+        "0.5",
+        "--max-idf",
+        "4.0",
+    ]
+    assert model.metadata["path_to_unpruned_formatted_training_data"] == str(source)
+    assert model.metadata["path_to_formatted_training_data"] == str(output)
+    assert result["output_path"] == str(output)
+    assert model._build_train_command(2, 10, 0, None, None, None, None, None, None)[
+        model._build_train_command(2, 10, 0, None, None, None, None, None, None).index(
+            "--input"
+        )
+        + 1
+    ] == str(output)
+
+
+def test_java_mallet_prune_validates_before_command(tmp_model_dir, monkeypatch):
+    """Reject invalid prune threshold combinations without running MALLET."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    model.metadata["path_to_formatted_training_data"] = "input.mallet"
+    run = MagicMock()
+    monkeypatch.setattr(subprocess, "run", run)
+    with pytest.raises(ValueError, match="min_idf"):
+        model.prune(min_idf=2, max_idf=1)
+    with pytest.raises(ValueError, match="prune_count"):
+        model.prune(prune_count=-1)
+    with pytest.raises(ValueError, match="prune_document_freq"):
+        model.prune(prune_document_freq=-1)
+    with pytest.raises(ValueError, match="max_idf"):
+        model.prune(max_idf=-1)
+    run.assert_not_called()
+
+
+def test_java_mallet_prune_accepts_single_part_custom_output(
+    tmp_model_dir, monkeypatch
+):
+    """Resolve a single-part prune output below model_dir."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    model.metadata["path_to_formatted_training_data"] = "input.mallet"
+    monkeypatch.setattr(subprocess, "run", MagicMock())
+    result = model.prune(output_path="custom.mallet")
+    assert result["output_path"] == str(tmp_model_dir / "custom.mallet")
+
+    nested = tmp_model_dir / "nested" / "custom.mallet"
+    result = model.prune(output_path=nested)
+    assert result["output_path"] == str(nested)
+
+
+def test_mallet_subclass_new_delegates_to_base_class():
+    """Construct subclasses through the shared __new__ implementation."""
+
+    class ChildMallet(Mallet):
+        pass
+
+    assert isinstance(ChildMallet(model_dir="unused"), ChildMallet)
+
+
+def test_prune_rejects_negative_min_idf(tmp_model_dir):
+    """Reject negative minimum IDF values."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    with pytest.raises(ValueError, match="min_idf"):
+        model._validate_prune_options(0, 0, -0.1, None)
+
+
+def test_training_progress_ignores_stale_iteration(tmp_model_dir):
+    """Keep the previous iteration value when progress moves backward."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    pbar = MagicMock(n=4)
+    assert model._update_training_progress(pbar, "Iteration 3:", 10, 4) == 4
+    pbar.refresh.assert_not_called()
+
+
+def test_java_mallet_prune_requires_import(tmp_model_dir):
+    """Require an imported MALLET artifact before pruning."""
+    with pytest.raises(LexosException, match="import_data"):
+        Mallet(model_dir=str(tmp_model_dir)).prune(prune_count=1)
 
 
 def test_get_topic_term_probabilities(tmp_model_dir):
@@ -2163,6 +2625,84 @@ def test_plot_termite_helper_validations_and_custom_labels(tmp_model_dir):
         m._resolve_plotly_topic_selection(components, topics=[99])
     with pytest.raises(ValueError):
         m._resolve_plotly_highlights(components, highlight_topics=[99])
+
+    sorted_components = pd.DataFrame(
+        [[1.0, 0.0], [0.0, 1.0], [0.5, 0.5]],
+        index=["c", "a", "b"],
+        columns=[0, 1],
+    )
+    assert list(m._sort_plotly_termites(sorted_components, "alphabetical").index) == [
+        "a",
+        "b",
+        "c",
+    ]
+    assert list(m._sort_plotly_termites(sorted_components, "index").index) == [
+        "a",
+        "b",
+        "c",
+    ]
+    assert set(m._sort_plotly_termites(sorted_components, "seriation").index) == {
+        "a",
+        "b",
+        "c",
+    }
+
+
+def test_plot_progress_and_topic_output_edge_branches(tmp_model_dir):
+    """Cover progress completion, skipped terms, and category target filtering."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    pbar = MagicMock(n=0)
+    assert model._update_training_progress(pbar, "Iteration 3:", 3, 2) == 3
+    pbar.set_description.assert_called_with("Saving model files")
+
+    rendered = model._format_topic_term_string(
+        {0: {"a": 0.1, "b": 0.9}, 1: {"c": 1.0}},
+        topics=[0],
+        n=1,
+    )
+    assert "Topic 0" in rendered and "Topic 1" not in rendered
+    assert rendered.count("\t") == 1
+
+    rows = model._build_boxplot_dataframe(
+        categories=["A", "B"],
+        distributions=[[0.2, 0.8], [0.4, 0.6]],
+        topic=0,
+        topic_header="Topic 0",
+        target_labels=["B"],
+    )
+    assert rows["Category"].tolist() == ["B"]
+
+
+def test_plot_title_and_show_branches(tmp_model_dir, monkeypatch):
+    """Exercise custom title and show branches for helper-backed plots."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    model.metadata["topic_labels"] = {"0": "Literature"}
+    assert (
+        model._resolve_time_series_title([["0", "0.5", "a b c"]], 0, "Custom title")
+        == "Custom title"
+    )
+    assert model._resolve_time_series_title([], 0, None) == "Literature"
+
+    monkeypatch.setattr(
+        "textacy.viz.termite.termite_df_plot", lambda **kwargs: plt.gca()
+    )
+    monkeypatch.setattr(
+        Mallet,
+        "_prepare_termite_components",
+        lambda self, topics: (pd.DataFrame([[0.1]], index=["word"], columns=[0]), [0]),
+    )
+    axis = model.plot_termite(show=True, title="Custom Termite")
+    assert axis is None
+
+
+def test_preprocessing_defaults_and_plot_highlight_success(tmp_model_dir):
+    """Cover default preprocessing values and successful highlight resolution."""
+    model = Mallet(model_dir=str(tmp_model_dir))
+    config = model._preprocessing_config()
+    assert config["remove_stopwords"] is True
+
+    components = pd.DataFrame([[0.1]], columns=["Topic 0"], index=["word"])
+    assert model._resolve_plotly_highlights(components, [0]) == {"Topic 0"}
 
 
 def test_train_flag_normalization_and_command_metadata(tmp_model_dir):
