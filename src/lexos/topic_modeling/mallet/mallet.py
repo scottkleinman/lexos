@@ -723,16 +723,30 @@ class Mallet(BaseModel):
         stoplist_path: str | None = None
         if isinstance(stoplist, (str, Path)):
             path = Path(stoplist).expanduser()
-            if not path.is_file():
+            if path.is_file():
+                stoplist_path = str(path.resolve())
+                entries.extend(
+                    line.strip()
+                    for line in path.read_text(encoding="utf-8").splitlines()
+                    if line.strip()
+                )
+            elif isinstance(stoplist, str):
+                try:
+                    import spacy
+
+                    language = spacy.load(stoplist)
+                except (ImportError, OSError) as exc:
+                    raise LexosException(
+                        f"Invalid `stoplist`: {stoplist!r} is neither an existing "
+                        "file nor an installed spaCy model. Install the model with "
+                        f"`python -m spacy download {stoplist}` if it is a spaCy "
+                        "model name."
+                    ) from exc
+                entries.extend(language.Defaults.stop_words)
+            else:
                 raise LexosException(
                     f"Invalid `stoplist` path: file does not exist: {path}"
                 )
-            stoplist_path = str(path.resolve())
-            entries.extend(
-                line.strip()
-                for line in path.read_text(encoding="utf-8").splitlines()
-                if line.strip()
-            )
         elif stoplist is not None:
             spacy_words = self._spacy_stopwords(stoplist)
             if spacy_words is not None:

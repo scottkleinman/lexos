@@ -438,6 +438,44 @@ def test_stoplist_resolution_accepts_paths_and_string_additions(tmp_model_dir):
         model._resolve_stoplist(object())
 
 
+def test_stoplist_resolution_accepts_installed_spacy_model(
+    tmp_model_dir, monkeypatch
+):
+    """Load an installed spaCy model name and extract its stopwords."""
+    import spacy
+
+    expected = spacy.blank("en")
+    expected.Defaults.stop_words = {"the", "and"}
+    load = MagicMock(return_value=expected)
+    monkeypatch.setattr(spacy, "load", load)
+    model = Mallet(model_dir=str(tmp_model_dir))
+
+    path, words = model._resolve_stoplist(
+        "en_core_web_sm", additional_stopwords=["bespoke"]
+    )
+
+    load.assert_called_once_with("en_core_web_sm")
+    assert words == ["and", "bespoke", "the"]
+    assert Path(path).is_file()
+
+
+@pytest.mark.parametrize("missing_dependency", [ImportError, OSError])
+def test_stoplist_resolution_reports_invalid_spacy_model(
+    tmp_model_dir, monkeypatch, missing_dependency
+):
+    """Raise an actionable error for invalid or unavailable spaCy model names."""
+    import spacy
+
+    monkeypatch.setattr(
+        spacy,
+        "load",
+        MagicMock(side_effect=missing_dependency("not installed")),
+    )
+    model = Mallet(model_dir=str(tmp_model_dir))
+    with pytest.raises(LexosException, match="python -m spacy download missing_model"):
+        model._resolve_stoplist("missing_model")
+
+
 def test_deletion_phrase_string_is_materialized(tmp_model_dir):
     """Treat a string deletion phrase as one resource item."""
     model = Mallet(model_dir=str(tmp_model_dir))
