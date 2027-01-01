@@ -1732,10 +1732,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#import-the-mallet-class-from-the-mallet-module" class="md-nav__link">
+  <a href="#import-mallet" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Import the <code>Mallet</code> class from the <code>mallet</code> Module
+        Import <code>Mallet</code>
       </span>
     </span>
   </a>
@@ -1786,6 +1786,67 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Train a Topic Model
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Preprocessing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Preprocessing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stopword-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stopword Modes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phrase-deletion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phrase Deletion
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phrase-merging-and-replacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phrase Merging and Replacement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vocabulary-pruning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vocabulary Pruning
       </span>
     </span>
   </a>
@@ -6204,10 +6265,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#import-the-mallet-class-from-the-mallet-module" class="md-nav__link">
+  <a href="#import-mallet" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Import the <code>Mallet</code> class from the <code>mallet</code> Module
+        Import <code>Mallet</code>
       </span>
     </span>
   </a>
@@ -6258,6 +6319,67 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Train a Topic Model
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Preprocessing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Preprocessing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stopword-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stopword Modes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phrase-deletion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phrase Deletion
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phrase-merging-and-replacement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Phrase Merging and Replacement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vocabulary-pruning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vocabulary Pruning
       </span>
     </span>
   </a>
@@ -6451,7 +6573,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>add<span class="w"> </span>pyrmallet
 </span></code></pre></div>
 <hr />
-<h2 id="import-the-mallet-class-from-the-mallet-module">Import the <code>Mallet</code> class from the <code>mallet</code> Module<a class="headerlink" href="#import-the-mallet-class-from-the-mallet-module" title="Permanent link">&para;</a></h2>
+<h2 id="import-mallet">Import <code>Mallet</code><a class="headerlink" href="#import-mallet" title="Permanent link">&para;</a></h2>
 <p>First, import the <code>Mallet</code> class and helper functions from the Lexos <code>mallet</code> module.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mallet</span><span class="p">,</span> <span class="n">import_docs</span><span class="p">,</span> <span class="n">import_files</span><span class="p">,</span> <span class="n">read_file</span><span class="p">,</span> <span class="n">read_dirs</span>
 </span></code></pre></div>
@@ -6495,8 +6617,13 @@
 <p>The model <code>metadata</code> property returns a dictionary containing paths to output files and model statistics.</p>
 <p>Start by creating a <code>Mallet</code> instance:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">model_dir</span> <span class="o">=</span> <span class="s2">&quot;mallet_model&quot;</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">path_to_mallet</span> <span class="o">=</span> <span class="s2">&quot;/path/to/your/mallet/binary&quot;</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">mallet_model</span> <span class="o">=</span> <span class="n">Mallet</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span> <span class="n">path_to_mallet</span><span class="o">=</span><span class="n">path_to_mallet</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># If using the Java backend, you need to provide the path to your MALLET binary file.</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">path_to_mallet</span> <span class="o">=</span> <span class="s2">&quot;/path/to/your/mallet/binary&quot;</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">mallet_model</span> <span class="o">=</span> <span class="n">Mallet</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span> <span class="n">path_to_mallet</span><span class="o">=</span><span class="n">path_to_mallet</span><span class="p">)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Otherwise, specify `backend=&quot;pyrmallet&quot;``</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">mallet_model</span> <span class="o">=</span> <span class="n">Mallet</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">&quot;pyrmallet&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -6505,13 +6632,14 @@
 <p>Now import your training data into the model instance with <code>import_data</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">training_data</span><span class="o">=</span><span class="n">training_data</span><span class="p">)</span>
 </span></code></pre></div>
-<p>You can configure the following parameters:</p>
+<p>You can configure the following basic parameters:</p>
 <ul>
 <li><code>keep_sequence</code>: Keep the token sequence. Default is <code>True</code>.</li>
 <li><code>preserve_case</code>: Preserve case. Default is <code>True</code>.</li>
 <li><code>remove_stopwords</code>: Remove stopwords. Default is <code>True</code>.</li>
 <li><code>training_ids</code>: A list of integers indicating the IDs of the documents you want to import. If <code>None</code>, all documents in your training data will be imported.</li>
 </ul>
+<p>For further customization, see the <a href="#preprocessing">Preprocessing</a> instructions below.</p>
 <p>When you train a model, MALLET creates a "pipe" file that records the sequence of data processing steps (such as tokenization, stopword removal, case normalization, etc.). This file is saved in your model directory with the extension <code>.mallet</code>.</p>
 <p>If you later want to import new documents for inference or further modeling, you can use <code>use_pipe_from</code> with the path to the <code>.mallet</code> file. This guarantees consistency between training and inference, so your new documents are handled identically to your training set.</p>
 <p>Finally, train your model:</p>
@@ -6549,16 +6677,147 @@
 <li><code>path_to_inferencer</code>: Optional output filename for saving a trained inferencer object (see below). If not provided, defaults to <code>model_dir/inferencer.mallet</code>.</li>
 </ul>
 <hr />
+<h2 id="preprocessing">Preprocessing<a class="headerlink" href="#preprocessing" title="Permanent link">&para;</a></h2>
+<p>Before you train your model, it is important to preprocess your documents to ensure that they are in a suitable format for topic modeling. This may include steps such as tokenization, stopword removal, and stemming or lemmatization. One strategy is use Lexos' <code>scrubber</code> an <code>tokenizer</code> functions to process your texts before into space-separated tokens and save them to files before import. However, <code>Mallet</code> class provides its own preprocessing functions if you need them.</p>
+<h3 id="stopword-modes">Stopword Modes<a class="headerlink" href="#stopword-modes" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># 1. Keep MALLET&#39;s internal stopwords</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">remove_stopwords</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># 2. Keep internal stopwords, but remove words from a custom list</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">remove_stopwords</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">stoplist</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;said&quot;</span><span class="p">,</span> <span class="s2">&quot;however&quot;</span><span class="p">,</span> <span class="s2">&quot;chapter&quot;</span><span class="p">],</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="p">)</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="c1"># 3. Remove MALLET internal stopwords AND words from a custom list</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="n">remove_stopwords</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>    <span class="n">stoplist</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;said&quot;</span><span class="p">,</span> <span class="s2">&quot;however&quot;</span><span class="p">,</span> <span class="s2">&quot;chapter&quot;</span><span class="p">],</span>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="p">)</span>
+</span></code></pre></div>
+<p><code>stoplist</code> may be a file path, an installed spaCy model name, an iterable of words, a spaCy <code>Language</code>, or a spaCy <code>Doc</code>. If a string names an existing file, Lexos reads it as a stoplist file; otherwise Lexos loads it as a spaCy model. For instance, the following will load the stoplist from the file <code>stoplist.txt</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">stoplist</span><span class="o">=</span><span class="s2">&quot;stoplist.txt&quot;</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>The file should have one stopword per line.</p>
+<p>The following example shows how to load a spaCy model's stopwords as a stoplist:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">stoplist</span><span class="o">=</span><span class="s2">&quot;en_core_web_sm&quot;</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>The model must already be installed, for example with <code>python -m spacy download en_core_web_sm</code>. This is not necessary, if your data consists of spaCy <code>Doc</code> objects.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can also pass a spaCy <code>Language</code> object in as the stoplist, if you have it available.</p>
+</div>
+<p>Additional words can be added to any extracted stoplist:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">stoplist</span><span class="o">=</span><span class="s2">&quot;en_core_web_sm&quot;</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">additional_stopwords</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;quoth&quot;</span><span class="p">,</span> <span class="s2">&quot;chapter&quot;</span><span class="p">],</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="phrase-deletion">Phrase Deletion<a class="headerlink" href="#phrase-deletion" title="Permanent link">&para;</a></h3>
+<p>Although you can treat phrases as stop words, they may fall victim to MALLET's tokenization. But you can mark phrases for deletion in preprocessing with the <code>deletion_phrases</code> or <code>deletion_files</code> arguments.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="n">deletion_phrases</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;United Kingdom&quot;</span><span class="p">,</span> <span class="s2">&quot;United States&quot;</span><span class="p">],</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">deletion_files</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;phrases-literature.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;phrases-geography.txt&quot;</span><span class="p">],</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="phrase-merging-and-replacement">Phrase Merging and Replacement<a class="headerlink" href="#phrase-merging-and-replacement" title="Permanent link">&para;</a></h3>
+<p>You can also merge phrases by replacing them with a single token, ensuring they are treated as a single unit during tokenization.</p>
+<p>Pass a mapping of source phrases to replacement text:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># A list automatically replaces spaces with underscores.</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">replacement_phrases</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;United Kingdom&quot;</span><span class="p">,</span> <span class="s2">&quot;United States&quot;</span><span class="p">],</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="p">)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    <span class="n">replacement_files</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;replacements-literature.txt&quot;</span><span class="p">],</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Files should have a single phrase on each line. If a line contains multiple words, the line is automatically joined with underscores:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>United Kingdom
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>United States
+</span></code></pre></div>
+<p>You can also supply custom replacements by passing a mapping of source phrases to replacement text:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="n">texts</span><span class="p">,</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="n">replacement_phrases</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>        <span class="s2">&quot;United Kingdom&quot;</span><span class="p">:</span> <span class="s2">&quot;uk&quot;</span><span class="p">,</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>        <span class="s2">&quot;United States&quot;</span><span class="p">:</span> <span class="s2">&quot;usa&quot;</span><span class="p">,</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="p">},</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Replacement files contain one mapping per line, separated by a tab:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>United Kingdom  uk
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>United States   usa
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Stoplist and Phrase-Deletion Persistence</p>
+<p>Lexos automatically handles stoplist persistence:</p>
+<ul>
+<li>If you pass Python values such as <code>stoplist=["the", "and"]</code>, Lexos writes them to a text file inside <code>model_dir</code>, one item per line. The filename is based on the content, so the same input produces the same filename.</li>
+<li><code>meta.json</code> records where that file is stored and a hash of its contents, allowing Lexos to verify the exact preprocessing resources used.</li>
+<li>If you later call functions like <code>infer()</code>, Lexos automatically uses the same stoplist and phrase-deletion settings used during training. You can still override them by passing new preprocessing arguments.</li>
+</ul>
+</div>
+<hr />
+<h2 id="vocabulary-pruning">Vocabulary Pruning<a class="headerlink" href="#vocabulary-pruning" title="Permanent link">&para;</a></h2>
+<p>Pruning allows you to remove infrequent terms from the model's vocabulary, which can help improve model quality and reduce noise.</p>
+<p>You can specify a minimum document frequency or a minimum term frequency to prune terms that appear too rarely.</p>
+<p>Call <code>prune()</code> after importing and before training:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">model</span><span class="o">.</span><span class="n">import_data</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">remove_stopwords</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">model</span><span class="o">.</span><span class="n">prune</span><span class="p">(</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    <span class="n">prune_count</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="n">prune_document_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    <span class="n">min_idf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    <span class="n">max_idf</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="p">)</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">num_topics</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Thresholds are strict for counts:</p>
+<ul>
+<li><code>prune_count=2</code> keeps terms occurring in more than 2 tokens total.</li>
+<li><code>prune_document_freq=1</code> keeps terms occurring in more than 1 document.</li>
+<li><code>min_idf</code> and <code>max_idf</code> remove terms outside the inclusive inverse document frequency (IDF) range.</li>
+</ul>
+<p>When several criteria are supplied, a term must satisfy all of them. The original import file is retained and <code>prune()</code> writes a distinct pruned file that is used by later training.</p>
+<div class="admonition note">
+<p class="admonition-title">Technical Note</p>
+<p>The two backends reach this result differently:</p>
+<ul>
+<li>The Java backend uses MALLET's native <code>prune</code> command on the serialized instance list. Counts, document frequencies, and IDF are therefore calculated using MALLET's own tokenization and feature representation.</li>
+<li>The PyRMallet backend does not expose an equivalent serialized-instance pruning command. Instead, Lexos applies the stored stoplist, replacement, and deletion rules to the raw texts, calculates the same statistics in Python, writes pruned text, and stores the retained vocabulary in <code>meta.json</code>. Training and inference are both filtered through that vocabulary.</li>
+</ul>
+<p>The result should be conceptually equivalent, but exact pruned vocabularies can
+differ if MALLET and PyRMallet tokenize text differently. For strictly comparable
+Java/PyRMallet experiments, inspect the retained vocabulary and pruning metadata
+before comparing model outputs.</p>
+</div>
+<hr />
 <h2 id="loading-an-existing-model">Loading an Existing Model<a class="headerlink" href="#loading-an-existing-model" title="Permanent link">&para;</a></h2>
 <p>Sometimes you need to load an existing model into memory, rather than creating one from scratch. You can do this easily by instantiating a new <code>Mallet</code> object with the existing <code>model_dir</code> path.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Import the Mallet class</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mallet</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c1"># Initialize Mallet model</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">mallet_model</span> <span class="o">=</span> <span class="n">Mallet</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="s2">&quot;mallet_model&quot;</span><span class="p">)</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># View the previously-generated metadata for the trained model</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># Import the Mallet class</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mallet</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="c1"># Initialize Mallet model</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="n">mallet_model</span> <span class="o">=</span> <span class="n">Mallet</span><span class="p">(</span><span class="n">model_dir</span><span class="o">=</span><span class="s2">&quot;mallet_model&quot;</span><span class="p">)</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="c1"># View the previously-generated metadata for the trained model</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span>
 </span></code></pre></div>
 <hr />
 <h2 id="after-training">After Training<a class="headerlink" href="#after-training" title="Permanent link">&para;</a></h2>
@@ -6575,8 +6834,8 @@
 <div class="admonition note">
 <p class="admonition-title">Setting Metadata Values</p>
 <p>In most cases, you will not want to change the metadata values, which are set automatically by class methods. However, in some cases you may wish to add additional information to the model's metadata, such as author or version number. Use the <code>set_metadata</code> method to do this.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;author&quot;</span><span class="p">,</span> <span class="s2">&quot;John Smith&quot;</span><span class="p">)</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;version&quot;</span><span class="p">,</span> <span class="s2">&quot;1.0&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;author&quot;</span><span class="p">,</span> <span class="s2">&quot;John Smith&quot;</span><span class="p">)</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;version&quot;</span><span class="p">,</span> <span class="s2">&quot;1.0&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Any values you add with the <code>set_metadata</code> method will automatically be saved in the model's <code>meta.json</code> file and will be available if you need to reload the model (see below).</p>
 </div>
@@ -6589,7 +6848,7 @@
 <li><code>num_keys</code>: The number of key terms to output for each topic.</li>
 <li><code>as_df</code>: Whether to return the result as a pandas DataFrame instead of a string. The default is <code>True</code>.</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">get_keys</span><span class="p">(</span><span class="n">as_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">get_keys</span><span class="p">(</span><span class="n">as_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic_keys.png"><img alt="Topic Keys table" src="../images/topic_keys.png" title="Topic Keys table" /></a></p>
 <hr />
@@ -6617,7 +6876,7 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <li><code>metadata</code>: A Dataframe with the metadata in the same order as the training data. This can include information such as document labels.</li>
 <li><code>as_str</code>: Whether to return the result as a string instead of a pandas DataFrame. The default is <code>False</code>.</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">get_top_docs</span><span class="p">(</span><span class="n">topic</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">get_top_docs</span><span class="p">(</span><span class="n">topic</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/top_doc_topics.png"><img alt="Top documents table" src="../images/top_doc_topics.png" title="Top documents table" /></a></p>
 <hr />
@@ -6628,7 +6887,7 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <li><code>n</code>: The number of key terms to display.</li>
 <li><code>as_df</code>: Whether to return the result as a string instead of a pandas DataFrame. The default is <code>False</code>.</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">get_topic_term_probabilities</span><span class="p">(</span><span class="n">topics</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">as_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">get_topic_term_probabilities</span><span class="p">(</span><span class="n">topics</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">as_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic_term_probabilities.png"><img alt="Topic-Term Probabilities table" src="../images/topic_term_probabilities.png" title="Topic-Term Probabilities table" /></a></p>
 <hr />
@@ -6646,26 +6905,26 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <li><code>output_path</code>: Optional path for saving the figure.</li>
 <li><code>rc_params</code>: Optional matplotlib style overrides passed to <code>textacy</code>.</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">ax</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_termite</span><span class="p">(</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="n">topics</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">highlight_topics</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">n_terms</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">sort_terms_by</span><span class="o">=</span><span class="s2">&quot;seriation&quot;</span><span class="p">,</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;termite_plot.png&quot;</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">ax</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_termite</span><span class="p">(</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="n">topics</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    <span class="n">highlight_topics</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>    <span class="n">n_terms</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>    <span class="n">sort_terms_by</span><span class="o">=</span><span class="s2">&quot;seriation&quot;</span><span class="p">,</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>    <span class="n">output_path</span><span class="o">=</span><span class="s2">&quot;termite_plot.png&quot;</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/termite_plot.png"><img alt="Termite plot of topics 0-3" src="../images/termite_plot.png" title="Termite plot of topics 0-3" /></a></p>
 <p>If <code>output_path</code> is omitted, the method returns the matplotlib axis so you can customize or display the figure in your notebook environment.</p>
 <p>You can also use the <code>plot_termite_plotly</code> method to generate an interactive version. The Plotly version allows you to adjust the scaling of the circles with <code>marker_scale</code>. You can use this to minimize differences in appearance between the Plotly and the non-Plotly outputs.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_termite_plotly</span><span class="p">(</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="n">topics</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="n">highlight_topics</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="n">n_terms</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
-</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">rank_terms_by</span><span class="o">=</span><span class="s2">&quot;max&quot;</span><span class="p">,</span>
-</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="n">sort_terms_by</span><span class="o">=</span><span class="s2">&quot;seriation&quot;</span><span class="p">,</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="n">marker_scale</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="c1"># The default setting is 25, which can make the circles appear too large in some cases. Adjust as needed.</span>
-</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="p">)</span>
-</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_termite_plotly</span><span class="p">(</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>    <span class="n">topics</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>    <span class="n">highlight_topics</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>    <span class="n">n_terms</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>    <span class="n">rank_terms_by</span><span class="o">=</span><span class="s2">&quot;max&quot;</span><span class="p">,</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>    <span class="n">sort_terms_by</span><span class="o">=</span><span class="s2">&quot;seriation&quot;</span><span class="p">,</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>    <span class="n">marker_scale</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="c1"># The default setting is 25, which can make the circles appear too large in some cases. Adjust as needed.</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="p">)</span>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div>
 <p>The <code>output_path</code> parameter saves to an HTML file.</p>
 <iframe src="../../images/termite_plot.html" width="100%" height="600px" style="border: none;"></iframe>
@@ -6695,8 +6954,8 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <li>Use <code>'none'</code> if you only want to see the boxplot summary and not individual data points (useful for large datasets).</li>
 </ul>
 <p>The cell below will run a basic example.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Concepts&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Battles&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Animals&quot;</span><span class="p">,</span> <span class="s2">&quot;Planets&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">]</span>
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topic_boxplots</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Concepts&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Battles&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Animals&quot;</span><span class="p">,</span> <span class="s2">&quot;Planets&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">]</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topic_boxplots</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic-10-boxplot.png"><img alt="Box plot of Topic 1" src="../images/topic-10-boxplot.png" title="Box plot of Topic 1" /></a></p>
 <hr />
@@ -6713,16 +6972,16 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <li><code>show</code>: Whether to display the plot (<code>True</code>) or just return the figure object (<code>False</code>).</li>
 <li><code>title</code>: Custom title for the plot. If not provided, a default is used.</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Concepts&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Battles&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Animals&quot;</span><span class="p">,</span> <span class="s2">&quot;Planets&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">]</span>
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topics_heatmap</span><span class="p">(</span>
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">categories</span><span class="o">=</span><span class="n">categories</span><span class="p">,</span>
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">num_keys</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="n">font_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Topic-Category Heatmap&quot;</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Concepts&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;Battles&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Texts&quot;</span><span class="p">,</span> <span class="s2">&quot;Animals&quot;</span><span class="p">,</span> <span class="s2">&quot;Planets&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">,</span> <span class="s2">&quot;People&quot;</span><span class="p">]</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topics_heatmap</span><span class="p">(</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    <span class="n">categories</span><span class="o">=</span><span class="n">categories</span><span class="p">,</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>    <span class="n">num_keys</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>    <span class="n">font_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Topic-Category Heatmap&quot;</span>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic-heatmap.png"><img alt="Heatmap showing topics by category" src="../images/topic-heatmap.png" title="Heatmap showing topics by category" /></a></p>
 <div class="admonition note">
@@ -6748,7 +7007,7 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <li>Pass <code>opts</code> in <code>**kwargs</code> to control word cloud appearance (e.g., background color, colormap). Accepts arguments for the Python <a href="https://amueller.github.io/word_cloud/generated/wordcloud.WordCloud.html#wordcloud.WordCloud" target="_blank">wordcloud</a> package.</li>
 <li>Pass <code>figure_opts</code> in <code>**kwargs</code> to control figure-level options using <code>matplotlib</code> (e.g., facecolor).</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">topic_clouds</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">topic_clouds</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic-word-clouds.png"><img alt="Topic clouds" src="../images/topic-word-clouds.png" title="Topic clouds" /></a></p>
 <h2 id="visualizing-topic-trends-over-time">Visualizing Topic Trends Over Time<a class="headerlink" href="#visualizing-topic-trends-over-time" title="Permanent link">&para;</a></h2>
@@ -6770,8 +7029,8 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <ul>
 <li>The <code>times</code> list must be the same length and order as the documents in the training data.</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2001</span><span class="p">,</span> <span class="mi">2002</span><span class="p">,</span> <span class="mi">2003</span><span class="p">,</span> <span class="mi">2004</span><span class="p">,</span> <span class="mi">2005</span><span class="p">,</span> <span class="mi">2006</span><span class="p">,</span> <span class="mi">2007</span><span class="p">,</span> <span class="mi">2008</span><span class="p">,</span> <span class="mi">2009</span><span class="p">,</span> <span class="mi">2010</span><span class="p">,</span> <span class="mi">2011</span><span class="p">,</span> <span class="mi">2012</span><span class="p">]</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_topics_over_time</span><span class="p">(</span><span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">,</span> <span class="n">topic_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2001</span><span class="p">,</span> <span class="mi">2002</span><span class="p">,</span> <span class="mi">2003</span><span class="p">,</span> <span class="mi">2004</span><span class="p">,</span> <span class="mi">2005</span><span class="p">,</span> <span class="mi">2006</span><span class="p">,</span> <span class="mi">2007</span><span class="p">,</span> <span class="mi">2008</span><span class="p">,</span> <span class="mi">2009</span><span class="p">,</span> <span class="mi">2010</span><span class="p">,</span> <span class="mi">2011</span><span class="p">,</span> <span class="mi">2012</span><span class="p">]</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_topics_over_time</span><span class="p">(</span><span class="n">times</span><span class="o">=</span><span class="n">times</span><span class="p">,</span> <span class="n">topic_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic-10-over-time.png"><img alt="Topics over time line chart" src="../images/topic-10-over-time.png" title="Topics over time line chart" /></a></p>
 <hr />
@@ -6785,75 +7044,75 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 <li>path_to_inferencer`: Path to the inferencer file created during training. This is used to infer topics for new documents.</li>
 </ul>
 <p>In the example below, we read three texts from the <code>additional_texts</code> folder and define our paths relative to out model directory.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1"># Read the new documents for inference</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">additional_dir</span> <span class="o">=</span> <span class="s2">&quot;additional_texts&quot;</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="n">additional_docs</span> <span class="o">=</span> <span class="n">read_dirs</span><span class="p">(</span><span class="n">additional_dir</span><span class="p">)</span>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="c1"># Define paths to your pipe file, output path, and inferencer file</span>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="n">pipe_file</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">model_dir</span> <span class="o">/</span> <span class="s2">&quot;training_data.mallet&quot;</span>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="n">path_to_inferencer</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;path_to_inferencer&#39;</span><span class="p">]</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="n">output_path</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">model_dir</span> <span class="o">/</span> <span class="s2">&quot;new_doc_topics.txt&quot;</span>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
-</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="c1"># Use the Mallet class&#39;s infer() method to get topic distributions</span>
-</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="n">inferred_topics</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">infer</span><span class="p">(</span><span class="n">additional_docs</span><span class="p">,</span> <span class="n">path_to_inferencer</span><span class="o">=</span><span class="n">path_to_inferencer</span><span class="p">,</span> <span class="n">use_pipe_from</span><span class="o">=</span><span class="n">pipe_file</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="p">)</span>
-</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>
-</span><span id="__span-23-13"><a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="c1"># Display the inferred topic distributions (also saved to the output_path)</span>
-</span><span id="__span-23-14"><a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;First Two Distributions:&quot;</span><span class="p">)</span>
-</span><span id="__span-23-15"><a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">dist</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">inferred_topics</span><span class="p">[:</span><span class="mi">2</span><span class="p">]):</span>
-</span><span id="__span-23-16"><a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Document </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">dist</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1"># Read the new documents for inference</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="n">additional_dir</span> <span class="o">=</span> <span class="s2">&quot;additional_texts&quot;</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="n">additional_docs</span> <span class="o">=</span> <span class="n">read_dirs</span><span class="p">(</span><span class="n">additional_dir</span><span class="p">)</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="c1"># Define paths to your pipe file, output path, and inferencer file</span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="n">pipe_file</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">model_dir</span> <span class="o">/</span> <span class="s2">&quot;training_data.mallet&quot;</span>
+</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="n">path_to_inferencer</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s1">&#39;path_to_inferencer&#39;</span><span class="p">]</span>
+</span><span id="__span-33-8"><a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a><span class="n">output_path</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">model_dir</span> <span class="o">/</span> <span class="s2">&quot;new_doc_topics.txt&quot;</span>
+</span><span id="__span-33-9"><a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>
+</span><span id="__span-33-10"><a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a><span class="c1"># Use the Mallet class&#39;s infer() method to get topic distributions</span>
+</span><span id="__span-33-11"><a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a><span class="n">inferred_topics</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">infer</span><span class="p">(</span><span class="n">additional_docs</span><span class="p">,</span> <span class="n">path_to_inferencer</span><span class="o">=</span><span class="n">path_to_inferencer</span><span class="p">,</span> <span class="n">use_pipe_from</span><span class="o">=</span><span class="n">pipe_file</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="p">)</span>
+</span><span id="__span-33-12"><a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a>
+</span><span id="__span-33-13"><a id="__codelineno-33-13" name="__codelineno-33-13" href="#__codelineno-33-13"></a><span class="c1"># Display the inferred topic distributions (also saved to the output_path)</span>
+</span><span id="__span-33-14"><a id="__codelineno-33-14" name="__codelineno-33-14" href="#__codelineno-33-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;First Two Distributions:&quot;</span><span class="p">)</span>
+</span><span id="__span-33-15"><a id="__codelineno-33-15" name="__codelineno-33-15" href="#__codelineno-33-15"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">dist</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">inferred_topics</span><span class="p">[:</span><span class="mi">2</span><span class="p">]):</span>
+</span><span id="__span-33-16"><a id="__codelineno-33-16" name="__codelineno-33-16" href="#__codelineno-33-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Document </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">dist</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
 </span></code></pre></div>
 <p>This will output</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>Rewriting extended pipe from mallet_model/training_data.mallet
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>  Instance ID = aa26dc31-29d3-42b1-b4a1-89a31b9cb449
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>First Two Distributions:
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>Document 0: [0.03701587759523014, 0.22562284679833042, 0.011659133624194816, 0.002089723344164718, 0.05482355134447515, 0.3132625834708346, 0.0011246840846130227, 0.00875726731924916, 0.005425182463279581, 0.0013473854522018753, 0.1560084238479422, 0.014117284325535412, 0.10390895731894548, 0.005292742634827119, 0.0019167923579688285, 0.04280442602096767, 0.0013246091759711973, 0.004029924652703965, 0.008940321094880905, 0.0005282830736837843]
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>Document 1: [0.04276331790842658, 0.11287681572179306, 0.022736045794555307, 0.01648919393485762, 0.05502635415146537, 0.11588804624647527, 0.00856333391392494, 0.0890756981614076, 0.02915079847037649, 0.0010344730189665156, 0.18701993312212353, 0.012668273493168633, 0.012715348488343447, 0.041008989754911886, 0.011172857813115408, 0.15024808522457125, 0.006581476617065313, 0.00015573977570333965, 0.08273940381087777, 0.0020858145778706724]
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>Rewriting extended pipe from mallet_model/training_data.mallet
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>  Instance ID = aa26dc31-29d3-42b1-b4a1-89a31b9cb449
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>First Two Distributions:
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a>Document 0: [0.03701587759523014, 0.22562284679833042, 0.011659133624194816, 0.002089723344164718, 0.05482355134447515, 0.3132625834708346, 0.0011246840846130227, 0.00875726731924916, 0.005425182463279581, 0.0013473854522018753, 0.1560084238479422, 0.014117284325535412, 0.10390895731894548, 0.005292742634827119, 0.0019167923579688285, 0.04280442602096767, 0.0013246091759711973, 0.004029924652703965, 0.008940321094880905, 0.0005282830736837843]
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a>
+</span><span id="__span-34-6"><a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a>Document 1: [0.04276331790842658, 0.11287681572179306, 0.022736045794555307, 0.01648919393485762, 0.05502635415146537, 0.11588804624647527, 0.00856333391392494, 0.0890756981614076, 0.02915079847037649, 0.0010344730189665156, 0.18701993312212353, 0.012668273493168633, 0.012715348488343447, 0.041008989754911886, 0.011172857813115408, 0.15024808522457125, 0.006581476617065313, 0.00015573977570333965, 0.08273940381087777, 0.0020858145778706724]
 </span></code></pre></div>
 <p>Now combine the old and the new distributions. Since some of our visualization methods involve categories and times, we create categories and times lists that include our new documents.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c1"># Combine training and new distributions</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">all_distributions</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">distributions</span> <span class="o">+</span> <span class="n">inferred_topics</span>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="c1"># Create a combined categories list (must match the length and order of all_distributions)</span>
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="n">new_categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Brontë, Charlotte&quot;</span><span class="p">,</span> <span class="s2">&quot;Brontë, Charlotte&quot;</span><span class="p">,</span> <span class="s2">&quot;Richardson, Samuel&quot;</span><span class="p">]</span>
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="n">all_categories</span> <span class="o">=</span> <span class="n">categories</span> <span class="o">+</span> <span class="n">new_categories</span>
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>
-</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="c1"># Create a combined times list (must match the length and order of all_distributions)</span>
-</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="n">new_times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1846</span><span class="p">,</span> <span class="mi">1853</span><span class="p">,</span> <span class="mi">1740</span><span class="p">]</span>
-</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="n">all_times</span> <span class="o">=</span> <span class="n">times</span> <span class="o">+</span> <span class="n">new_times</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="c1"># Combine training and new distributions</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="n">all_distributions</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">distributions</span> <span class="o">+</span> <span class="n">inferred_topics</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="c1"># Create a combined categories list (must match the length and order of all_distributions)</span>
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="n">new_categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Brontë, Charlotte&quot;</span><span class="p">,</span> <span class="s2">&quot;Brontë, Charlotte&quot;</span><span class="p">,</span> <span class="s2">&quot;Richardson, Samuel&quot;</span><span class="p">]</span>
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a><span class="n">all_categories</span> <span class="o">=</span> <span class="n">categories</span> <span class="o">+</span> <span class="n">new_categories</span>
+</span><span id="__span-35-7"><a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>
+</span><span id="__span-35-8"><a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a><span class="c1"># Create a combined times list (must match the length and order of all_distributions)</span>
+</span><span id="__span-35-9"><a id="__codelineno-35-9" name="__codelineno-35-9" href="#__codelineno-35-9"></a><span class="n">new_times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1846</span><span class="p">,</span> <span class="mi">1853</span><span class="p">,</span> <span class="mi">1740</span><span class="p">]</span>
+</span><span id="__span-35-10"><a id="__codelineno-35-10" name="__codelineno-35-10" href="#__codelineno-35-10"></a><span class="n">all_times</span> <span class="o">=</span> <span class="n">times</span> <span class="o">+</span> <span class="n">new_times</span>
 </span></code></pre></div>
 <p>Now we can use any of the visualization methods. For instance, here are boxplots for the combined distributions:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topic_boxplots</span><span class="p">(</span>
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="n">topics</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="n">categories</span><span class="o">=</span><span class="n">all_categories</span><span class="p">,</span>
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="n">topic_distributions</span><span class="o">=</span><span class="n">all_distributions</span><span class="p">,</span>  <span class="c1"># Pass the combined distributions</span>
-</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span>
-</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topic_boxplots</span><span class="p">(</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>    <span class="n">topics</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>    <span class="n">categories</span><span class="o">=</span><span class="n">all_categories</span><span class="p">,</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>    <span class="n">topic_distributions</span><span class="o">=</span><span class="n">all_distributions</span><span class="p">,</span>  <span class="c1"># Pass the combined distributions</span>
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span>
+</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic-10-boxplot-combined.png"><img alt="Box plot of Topic 3 with combined distributions" src="../images/topic-10-boxplot-combined.png" title="Box plot of Topic 3 with combined distributions" /></a></p>
 <p>The code below will produce heatmap and topic over time visualizations.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topics_heatmap</span><span class="p">(</span>
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="n">all_categories</span><span class="p">,</span>
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    <span class="n">topic_distributions</span><span class="o">=</span><span class="n">all_distributions</span><span class="p">,</span>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>    <span class="n">num_keys</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>    <span class="n">font_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Topic-Category Heatmap (Combined Distributions)&quot;</span>
-</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_categories_by_topics_heatmap</span><span class="p">(</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>    <span class="n">all_categories</span><span class="p">,</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>    <span class="n">topic_distributions</span><span class="o">=</span><span class="n">all_distributions</span><span class="p">,</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>    <span class="n">num_keys</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+</span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a>    <span class="n">font_scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a>    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
+</span><span id="__span-37-8"><a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-37-9"><a id="__codelineno-37-9" name="__codelineno-37-9" href="#__codelineno-37-9"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Topic-Category Heatmap (Combined Distributions)&quot;</span>
+</span><span id="__span-37-10"><a id="__codelineno-37-10" name="__codelineno-37-10" href="#__codelineno-37-10"></a><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic-heatmap-combined.png"><img alt="Heatmap with combined distributions" src="../images/topic-heatmap-combined.png" title="Heatmap with combined distributions" /></a></p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1846</span><span class="p">,</span> <span class="mi">1853</span><span class="p">,</span> <span class="mi">1740</span><span class="p">]</span>
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_topics_over_time</span><span class="p">(</span>
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>    <span class="n">times</span><span class="o">=</span><span class="n">all_times</span><span class="p">,</span>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>    <span class="n">topic_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>    <span class="n">topic_distributions</span><span class="o">=</span><span class="n">all_distributions</span><span class="p">,</span>
-</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Topic 0 Trend (Combined Distributions)&quot;</span><span class="p">,</span>
-</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span>
-</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
-</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span>
-</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">times</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1846</span><span class="p">,</span> <span class="mi">1853</span><span class="p">,</span> <span class="mi">1740</span><span class="p">]</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">plot_topics_over_time</span><span class="p">(</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>    <span class="n">times</span><span class="o">=</span><span class="n">all_times</span><span class="p">,</span>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>    <span class="n">topic_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>    <span class="n">topic_distributions</span><span class="o">=</span><span class="n">all_distributions</span><span class="p">,</span>
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Topic 0 Trend (Combined Distributions)&quot;</span><span class="p">,</span>
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span>
+</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>    <span class="n">show</span><span class="o">=</span><span class="kc">True</span>
+</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a><span class="p">)</span>
 </span></code></pre></div>
 <p><a class="glightbox" data-type="image" href="../images/topic0-over-time-combined.png"><img alt="Heatmap and topics over time line graph with combined distributions" src="../images/topic0-over-time-combined.png" title="Topic 0 over time line graph with combined distributions" /></a></p>
 <hr />
@@ -6865,11 +7124,11 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 </div>
 <p>First, configure the <code>TopicLabelerConfig</code>. You must provide either an <code>api_key</code> (for cloud providers) or a <code>base_url</code> (for local providers). Attempting to create a configuration without one of these will raise a validation error.</p>
 <p>By default, the prompt sent to the LLM is as follows:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>Analyze the following high-frequency words from a topic model cluster:
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>Words: [the list of words in the topic]
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>Contextual context snippet: [an optional text snippet supplied with the `documents_snippet` parameter]
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>Provide 1 concise, clear title/label (3-5 words max) summarizing this topic.
-</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>Return ONLY the plain text label without any preamble or quotes.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>Analyze the following high-frequency words from a topic model cluster:
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>Words: [the list of words in the topic]
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>Contextual context snippet: [an optional text snippet supplied with the `documents_snippet` parameter]
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>Provide 1 concise, clear title/label (3-5 words max) summarizing this topic.
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>Return ONLY the plain text label without any preamble or quotes.
 </span></code></pre></div>
 <p>You can send a custom prompt to the LLM by providing a string to the <code>prompt</code> parameter. The list of words in each topic will be appended to your prompt. You can also provide an optional snippet of text from your documents with the <code>documents_snippet</code> parameter, which will be included in the prompt to provide context for the LLM. This is especially useful if your topics are highly abstract or if you want to provide additional context for the LLM to consider when generating labels.</p>
 <p>You can further modify the labelling process with the following parameters:</p>
@@ -6882,46 +7141,46 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
 </ul>
 <p>Depending upon which LLM you choose, you may have to play around with the settings a lot to obtain clean and consistent feedback -- especially when using a local model -- in a reasonable amount of time.</p>
 <p>Here is an example of how to use the LLM labeler with a local model.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.topic_modeling.mallet.llm_labeler</span><span class="w"> </span><span class="kn">import</span> <span class="n">TopicLabelerConfig</span><span class="p">,</span> <span class="n">label_mallet_topics</span>
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="n">sample_prompt</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>    <span class="sa">f</span><span class="s2">&quot;Analyze the high-frequency words from an LDA topic model cluster in the list below:</span><span class="se">\n</span><span class="s2">&quot;</span>
-</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>    <span class="sa">f</span><span class="s2">&quot;Provide 1 concise, clear label (3-5 words max) summarizing this topic. &quot;</span>
-</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>    <span class="sa">f</span><span class="s2">&quot;Return ONLY the plain text label without any preamble or quotes.&quot;</span>
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="p">)</span>
-</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>
-</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="c1"># Configure the labeler for a local model</span>
-</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="n">config</span> <span class="o">=</span> <span class="n">TopicLabelerConfig</span><span class="p">(</span>
-</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;local&quot;</span><span class="p">,</span> <span class="c1"># Should be local for local models</span>
-</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;llama-3.2-1b-instruct&quot;</span><span class="p">,</span>
-</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a>    <span class="n">base_url</span> <span class="o">=</span> <span class="s2">&quot;http://172.17.160.1:1234/v1/chat/completions&quot;</span><span class="p">,</span> <span class="c1"># Required for local models</span>
-</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a>    <span class="n">max_tokens</span> <span class="o">=</span> <span class="mi">512</span><span class="p">,</span>
-</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a>    <span class="n">temperature</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
-</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a>    <span class="n">prompt</span><span class="o">=</span><span class="n">sample_prompt</span>
-</span><span id="__span-30-17"><a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a><span class="p">)</span>
-</span><span id="__span-30-18"><a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a>
-</span><span id="__span-30-19"><a id="__codelineno-30-19" name="__codelineno-30-19" href="#__codelineno-30-19"></a><span class="c1"># Specify the path to the topic keys file generated by your trained Mallet model</span>
-</span><span id="__span-30-20"><a id="__codelineno-30-20" name="__codelineno-30-20" href="#__codelineno-30-20"></a><span class="n">topic_keys_path</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;path_to_topic_keys&quot;</span><span class="p">]</span>
-</span><span id="__span-30-21"><a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a>
-</span><span id="__span-30-22"><a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a><span class="c1"># Specify topic numbers to label or None for all topics</span>
-</span><span id="__span-30-23"><a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a><span class="n">topic_nums</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># Or use a zero-indexed list like [0, 1]</span>
-</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a>
-</span><span id="__span-30-25"><a id="__codelineno-30-25" name="__codelineno-30-25" href="#__codelineno-30-25"></a><span class="c1"># Generate the topic labels mapping from your trained Mallet model using the LLM labeler</span>
-</span><span id="__span-30-26"><a id="__codelineno-30-26" name="__codelineno-30-26" href="#__codelineno-30-26"></a><span class="n">topic_labels</span> <span class="o">=</span> <span class="n">label_mallet_topics</span><span class="p">(</span><span class="n">topic_keys_path</span><span class="o">=</span><span class="n">topic_keys_path</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">topic_nums</span><span class="o">=</span><span class="n">topic_nums</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">lexos.topic_modeling.mallet.llm_labeler</span><span class="w"> </span><span class="kn">import</span> <span class="n">TopicLabelerConfig</span><span class="p">,</span> <span class="n">label_mallet_topics</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="n">sample_prompt</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>    <span class="sa">f</span><span class="s2">&quot;Analyze the high-frequency words from an LDA topic model cluster in the list below:</span><span class="se">\n</span><span class="s2">&quot;</span>
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>    <span class="sa">f</span><span class="s2">&quot;Provide 1 concise, clear label (3-5 words max) summarizing this topic. &quot;</span>
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>    <span class="sa">f</span><span class="s2">&quot;Return ONLY the plain text label without any preamble or quotes.&quot;</span>
+</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a><span class="p">)</span>
+</span><span id="__span-40-8"><a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a>
+</span><span id="__span-40-9"><a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a><span class="c1"># Configure the labeler for a local model</span>
+</span><span id="__span-40-10"><a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a><span class="n">config</span> <span class="o">=</span> <span class="n">TopicLabelerConfig</span><span class="p">(</span>
+</span><span id="__span-40-11"><a id="__codelineno-40-11" name="__codelineno-40-11" href="#__codelineno-40-11"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;local&quot;</span><span class="p">,</span> <span class="c1"># Should be local for local models</span>
+</span><span id="__span-40-12"><a id="__codelineno-40-12" name="__codelineno-40-12" href="#__codelineno-40-12"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;llama-3.2-1b-instruct&quot;</span><span class="p">,</span>
+</span><span id="__span-40-13"><a id="__codelineno-40-13" name="__codelineno-40-13" href="#__codelineno-40-13"></a>    <span class="n">base_url</span> <span class="o">=</span> <span class="s2">&quot;http://172.17.160.1:1234/v1/chat/completions&quot;</span><span class="p">,</span> <span class="c1"># Required for local models</span>
+</span><span id="__span-40-14"><a id="__codelineno-40-14" name="__codelineno-40-14" href="#__codelineno-40-14"></a>    <span class="n">max_tokens</span> <span class="o">=</span> <span class="mi">512</span><span class="p">,</span>
+</span><span id="__span-40-15"><a id="__codelineno-40-15" name="__codelineno-40-15" href="#__codelineno-40-15"></a>    <span class="n">temperature</span> <span class="o">=</span> <span class="mf">0.25</span><span class="p">,</span>
+</span><span id="__span-40-16"><a id="__codelineno-40-16" name="__codelineno-40-16" href="#__codelineno-40-16"></a>    <span class="n">prompt</span><span class="o">=</span><span class="n">sample_prompt</span>
+</span><span id="__span-40-17"><a id="__codelineno-40-17" name="__codelineno-40-17" href="#__codelineno-40-17"></a><span class="p">)</span>
+</span><span id="__span-40-18"><a id="__codelineno-40-18" name="__codelineno-40-18" href="#__codelineno-40-18"></a>
+</span><span id="__span-40-19"><a id="__codelineno-40-19" name="__codelineno-40-19" href="#__codelineno-40-19"></a><span class="c1"># Specify the path to the topic keys file generated by your trained Mallet model</span>
+</span><span id="__span-40-20"><a id="__codelineno-40-20" name="__codelineno-40-20" href="#__codelineno-40-20"></a><span class="n">topic_keys_path</span> <span class="o">=</span> <span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;path_to_topic_keys&quot;</span><span class="p">]</span>
+</span><span id="__span-40-21"><a id="__codelineno-40-21" name="__codelineno-40-21" href="#__codelineno-40-21"></a>
+</span><span id="__span-40-22"><a id="__codelineno-40-22" name="__codelineno-40-22" href="#__codelineno-40-22"></a><span class="c1"># Specify topic numbers to label or None for all topics</span>
+</span><span id="__span-40-23"><a id="__codelineno-40-23" name="__codelineno-40-23" href="#__codelineno-40-23"></a><span class="n">topic_nums</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># Or use a zero-indexed list like [0, 1]</span>
+</span><span id="__span-40-24"><a id="__codelineno-40-24" name="__codelineno-40-24" href="#__codelineno-40-24"></a>
+</span><span id="__span-40-25"><a id="__codelineno-40-25" name="__codelineno-40-25" href="#__codelineno-40-25"></a><span class="c1"># Generate the topic labels mapping from your trained Mallet model using the LLM labeler</span>
+</span><span id="__span-40-26"><a id="__codelineno-40-26" name="__codelineno-40-26" href="#__codelineno-40-26"></a><span class="n">topic_labels</span> <span class="o">=</span> <span class="n">label_mallet_topics</span><span class="p">(</span><span class="n">topic_keys_path</span><span class="o">=</span><span class="n">topic_keys_path</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">topic_nums</span><span class="o">=</span><span class="n">topic_nums</span><span class="p">)</span>
 </span></code></pre></div>
 <p>The output is a dictionary mapping topic indices to the generated labels. You can inspect the labels and modify them as needed.</p>
 <p>With a cloud-based model, use a configuration like the one below:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">TopicLabelerConfig</span><span class="p">(</span>
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;gemini&quot;</span><span class="p">,</span>
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gemini-3.6-flash&quot;</span><span class="p">,</span>
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>    <span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;your_api_key&quot;</span><span class="p">,</span> <span class="c1"># Required for cloud providers</span>
-</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>    <span class="n">max_tokens</span> <span class="o">=</span> <span class="mi">512</span><span class="p">,</span>
-</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>    <span class="n">temperature</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
-</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">config</span> <span class="o">=</span> <span class="n">TopicLabelerConfig</span><span class="p">(</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;gemini&quot;</span><span class="p">,</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;gemini-3.6-flash&quot;</span><span class="p">,</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>    <span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;your_api_key&quot;</span><span class="p">,</span> <span class="c1"># Required for cloud providers</span>
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>    <span class="n">max_tokens</span> <span class="o">=</span> <span class="mi">512</span><span class="p">,</span>
+</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>    <span class="n">temperature</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>Change any labels you want Once you are satisfied with the labels, you can commit them to your topic model instance by adding them to the metadata "topic_labels" key.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1"># Add the labels to the model&#39;s metadata</span>
-</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;topic_labels&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">topic_labels</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="c1"># Add the labels to the model&#39;s metadata</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="n">mallet_model</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;topic_labels&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">topic_labels</span>
 </span></code></pre></div>
 
 
@@ -6945,7 +7204,7 @@ mallet_model.set_metadata("topic_labels", custom_labels)</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 18, 2026 22:35:19 UTC">November 18, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 01:05:09 UTC">January 1, 2027</span>
   </span>
 
     
